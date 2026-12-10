@@ -232,6 +232,9 @@
     background: #e3f5ec;
     color: #17694a;
   }
+  .spec.terms .tag { background: #e8eefc; color: #2f4f9e; }
+  .spec.terms dl > div { grid-template-columns: 72px 1fr; }
+  .terms-lead { margin: 0 0 8px; color: #45414c; }
   .spec dl { margin: 0; }
   .spec dl > div {
     display: grid;
@@ -522,6 +525,38 @@
           <li>實驗報告</li>
         </ul>
       </div>
+    </div>
+
+    <div class="spec terms" id="terms">
+      <h3>使用規約重點 <span class="tag">TERMS</span></h3>
+      <p class="terms-lead">聲庫開源免費，但不代表可以隨便用。制式規約會保護你的聲音和形象，以下是大家最在意的幾點：</p>
+      <dl>
+        <div>
+          <dt>防冒用</dt>
+          <dd>使用者必須標示這是聲庫合成的歌聲，<strong>不是你本人演唱</strong>。不得讓人誤以為是你本人的演唱、發言或背書，也不得用你的名義對話、詐騙或繞過聲紋驗證。</dd>
+        </div>
+        <div>
+          <dt>內容限制</dt>
+          <dd>禁止色情與性暗示、仇恨歧視、霸凌暴力，以及毀謗或損害你形象與名譽的內容。</dd>
+        </div>
+        <div>
+          <dt>爭議話題</dt>
+          <dd><strong>禁止用於政治</strong>（選舉、政黨宣傳、政策倡議、社會運動）、<strong>宗教</strong>（傳教、宗教宣傳），以及戰爭、災難、族群對立等高度爭議議題。是否屬於爭議用途，由你（權利人）認定。</dd>
+        </div>
+        <div>
+          <dt>二次訓練</dt>
+          <dd>不得拿聲庫或合成出來的聲音，去訓練 RVC、SVC、TTS 等其他聲音模型。</dd>
+        </div>
+        <div>
+          <dt>商業使用</dt>
+          <dd>非商業的作品可以直接發表。廣告代言、品牌合作、上架串流販售、遊戲或 App 內建、法人使用、代調教接案等商業用途，<strong>都需要事先取得你的書面同意</strong>，分潤方式也由你決定。</dd>
+        </div>
+        <div>
+          <dt>違規處理</dt>
+          <dd>違反規約的作品，可以要求 7 日內修改或下架，並終止對方的使用授權。</dd>
+        </div>
+      </dl>
+      <p class="hint" style="margin-top:12px">完整內容請看<a href="https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/TERMS_OF_USE.md" target="_blank" rel="noopener">制式規約範本 ↗</a>。如果需要追加或調整條款，請跟我說。</p>
     </div>
 
     <div class="spec" id="spec">
