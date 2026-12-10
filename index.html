@@ -241,6 +241,8 @@
   .spec dl > div:first-child { border-top: 0; padding-top: 4px; }
   .spec dt { font-weight: 700; color: var(--muted); font-size: 14px; padding-top: 1px; }
   .spec dd { margin: 0; }
+  .spec dd ul { margin: 6px 0 8px; padding-left: 20px; }
+  .spec dd li { margin: 2px 0; }
 
   /* ---------- form ---------- */
   form { display: grid; gap: 28px; }
@@ -519,7 +521,16 @@
         </div>
         <div>
           <dt>整理</dt>
-          <dd>不用幫我按歌曲整理檔案，只給我一個大檔案，或是按歌曲或是按句子切割成多個小檔案都是 OK 的，甚至 DAW 裡唱錯、失敗、重複唱的檔案都可以給我，只要確認中間沒有混到講話就好（一點點沒關係，但不要把歌曲銜接的雜談都放進去）</dd>
+          <dd>
+            檔案怎麼切都可以，選你最方便的方式就好：
+            <ul>
+              <li>整場錄音直接給我一個大檔案</li>
+              <li>一首歌一個檔案</li>
+              <li>按句子切成很多小檔案</li>
+            </ul>
+            不用幫我命名或整理。DAW 裡唱錯、失敗、重複唱的片段也都可以一起給我。<br>
+            只要確認檔案裡沒有混到講話：少量沒關係，但歌曲之間的雜談請剪掉。
+          </dd>
         </div>
       </dl>
     </div>
