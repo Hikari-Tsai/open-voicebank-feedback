@@ -169,6 +169,32 @@
     font-size: 15px;
   }
 
+  .notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 16px;
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    border: 1.5px solid #cfc8f5;
+    color: #2a2266;
+  }
+  .notice p { margin: 0; font-size: 16px; }
+  .notice strong { color: var(--accent-ink); }
+  .notice-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+  }
   .deal { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .deal .card {
     padding: 24px;
@@ -418,6 +444,10 @@
   <section aria-labelledby="deal-h">
     <h2 id="deal-h">互惠條件</h2>
     <p class="sub">聲庫所有權歸你，但需要開源給大家免費使用</p>
+    <div class="notice" role="note">
+      <span class="notice-icon" aria-hidden="true">!</span>
+      <p><strong>這是一個開源專案</strong>，所以會有一些互惠與開源的條件。請大家務必詳細閱讀，確認同意再填寫表單。</p>
+    </div>
     <div class="deal">
       <div class="card mine">
         <h3>你需要提供 <span class="tag">YOU</span></h3>
