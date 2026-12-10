@@ -132,6 +132,34 @@
   }
   .about p { margin: 0 0 12px; }
   .about p:last-child { margin: 0; }
+  .homepage {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 16px;
+    padding: 14px 18px;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color .15s, transform .15s;
+  }
+  .homepage:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .homepage strong { display: block; }
+  .homepage small { color: var(--muted); font-size: 13px; }
+  .hp-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    font-size: 20px;
+  }
+  .hp-arrow { margin-left: auto; color: var(--accent); font-size: 18px; }
   .note {
     margin-top: 16px;
     padding: 14px 18px;
@@ -378,6 +406,11 @@
     <div class="about">
       <p>我是創作者與混音師，本職是音樂公司的軟體工程師。曾經幫多位百萬追蹤的藝人訓練聲庫，也幫過多位個人勢訓練。</p>
       <p>藝人的聲庫是自用的、個人勢的還沒發表，所以目前沒辦法公開，但訓練品質請不用擔心。進一步洽談時會提供樣品帶試聽。</p>
+      <a class="homepage" href="https://hikari-tsai.github.io/homepage/" target="_blank" rel="noopener">
+        <span class="hp-icon" aria-hidden="true">♪</span>
+        <span><strong>我的音樂作品</strong><small>hikari-tsai.github.io/homepage</small></span>
+        <span class="hp-arrow" aria-hidden="true">↗</span>
+      </a>
       <div class="note">如果報名超過十人，將會採甄選方式。每位 V 都是獨一無二的存在，我不喜歡把大家二分成兩組，但算力資源有限，還請見諒。</div>
     </div>
   </section>
