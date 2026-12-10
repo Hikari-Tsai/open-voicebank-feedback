@@ -584,6 +584,14 @@
             </div>
             <span class="err-msg">請選擇一種語言</span>
           </div>
+          <div class="field" data-field="adult">
+            <span class="label" id="adult-l">是否年滿 18 歲<span class="req">*</span></span>
+            <div class="choices" role="radiogroup" aria-labelledby="adult-l">
+              <label class="choice"><input type="radio" name="adult" value="是"><span>是</span></label>
+              <label class="choice"><input type="radio" name="adult" value="否"><span>否</span></label>
+            </div>
+            <span class="err-msg">請選擇是否年滿 18 歲</span>
+          </div>
           <div class="field full">
             <label for="link">頻道或作品連結</label>
             <input id="link" name="link" type="url" maxlength="300" placeholder="https://">
@@ -749,6 +757,7 @@
     mark('email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')), '信箱格式不正確');
     mark('discord', !!v('discord'), '請填寫 Discord ID');
     mark('lang', !!form.querySelector('[name=lang]:checked'), '請選擇主語言');
+    mark('adult', !!form.querySelector('[name=adult]:checked'), '請選擇是否年滿 18 歲');
     mark('material', !!form.querySelector('[name=material]:checked'), '請選擇素材準備狀況');
     agreeBoxes.forEach(b => {
       const card = b.closest('.agree');
