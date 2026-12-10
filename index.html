@@ -211,6 +211,8 @@
     color: var(--accent-ink);
   }
   .deal .card.mine h3 .tag { background: #ffe6dd; color: #a8412a; }
+  .deal .card.license h3 .tag { background: #fff1d6; color: #8a5a00; }
+  .deal .card.wide { grid-column: 1 / -1; }
   .deal ul { margin: 0; padding-left: 20px; }
   .deal li { margin: 6px 0; }
   .deal small { color: var(--muted); }
@@ -481,14 +483,21 @@
       <div class="card mine">
         <h3>你需要提供 <span class="tag">YOU</span></h3>
         <ul>
-          <li>2 小時以上高品質乾聲歌聲，越多越好（約 40 首起，可重複，可用歌回側錄或是從 DAW 抽出演唱檔案）<br><small>主語言僅限中文或日文擇一</small></li>
-          <li>聲庫形象立繪授權<br><small>僅用於我的作品集與聲庫圖示</small></li>
-          <li>開源聲庫供大家免費使用<br><small>可附使用規約但不能收費，建議做角色差分</small></li>
-          <li>鏡像一份永久放在我的 GitHub<br><small>畢業也不移除</small></li>
-          <li>授權未來可能用於訓練開源Vocoder</li>
+          <li>你的聲音：2 小時以上高品質乾聲歌聲，越多越好（約 40 首起，可重複，可用歌回側錄或是從 DAW 抽出演唱檔案）<br><small>主語言僅限中文或日文擇一，規格見下方素材規格</small></li>
+          <li>你的圖片：聲庫的形象立繪</li>
         </ul>
       </div>
-      <div class="card">
+      <div class="card license">
+        <h3>你需要授權 <span class="tag">LICENSE</span></h3>
+        <ul>
+          <li>形象立繪僅用於我的作品集與聲庫圖示</li>
+          <li>開源聲庫供大家免費使用<br><small>可附使用規約但不能收費，建議做角色差分</small></li>
+          <li>鏡像一份永久放在我的 GitHub<br><small>畢業也不移除</small></li>
+          <li>未來可能用於訓練開源 Vocoder</li>
+        </ul>
+        <p class="hint" style="margin-top:16px">PS: 你可以販售周邊或募資，只是聲庫本身不能收費。</p>
+      </div>
+      <div class="card wide">
         <h3>我會提供 <span class="tag">ME</span></h3>
         <ul>
           <li>資料分布報告</li>
@@ -496,7 +505,6 @@
           <li>封裝完成、可直接在 OpenUtau 使用的聲庫</li>
           <li>實驗報告</li>
         </ul>
-        <p class="hint" style="margin-top:16px">PS: 你可以販售周邊或募資，只是聲庫本身不能收費。</p>
       </div>
     </div>
 
