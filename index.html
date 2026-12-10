@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>開源聲庫計畫｜意願調查</title>
+<meta name="description" content="年底閒置 GPU 算力，免費幫十位創作者訓練自己的 DiffSinger 聲庫。">
+<style>
+  :root {
+    --bg: #f6f3ee;
+    --paper: #fffdf9;
+    --ink: #1d1b22;
+    --muted: #6b6672;
+    --line: #e4ded4;
+    --accent: #5b4bd6;
+    --accent-soft: #ece9ff;
+    --accent-ink: #3a2db0;
+    --warm: #e86a4a;
+    --ok: #1f8a5b;
+    --err: #c2372b;
+    --radius: 18px;
+    --font: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent-ink); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 88px 24px 72px;
+    background: var(--ink);
+    color: #f4f1fb;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(600px 300px at 85% 10%, rgba(91,75,214,.55), transparent 70%),
+      radial-gradient(500px 280px at 5% 100%, rgba(232,106,74,.35), transparent 70%);
+  }
+  .wave {
+    position: absolute;
+    right: -40px;
+    bottom: 24px;
+    display: flex;
+    gap: 6px;
+    align-items: flex-end;
+    height: 120px;
+    opacity: .35;
+  }
+  .wave span {
+    width: 6px;
+    border-radius: 3px;
+    background: #fff;
+    animation: bar 1.6s ease-in-out infinite;
+  }
+  @keyframes bar { 0%,100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+  .wave span { transform-origin: bottom; }
+  .hero-inner { position: relative; max-width: 880px; margin: 0 auto; }
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 999px;
+    color: #cfc8ff;
+  }
+  .hero h1 {
+    margin: 20px 0 12px;
+    font-size: clamp(34px, 6vw, 56px);
+    line-height: 1.15;
+    letter-spacing: .02em;
+  }
+  .hero h1 em { font-style: normal; color: #ffb59f; }
+  .hero p.lead { max-width: 620px; margin: 0; font-size: 17px; color: #d9d4e6; }
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+    padding: 0;
+    list-style: none;
+  }
+  .stats li {
+    padding: 12px 18px;
+    border-radius: 14px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+    font-size: 14px;
+    color: #d9d4e6;
+  }
+  .stats strong { display: block; font-size: 22px; color: #fff; }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 32px;
+    padding: 14px 26px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform .15s;
+  }
+  .cta:hover { transform: translateY(-2px); }
+
+  /* ---------- layout ---------- */
+  main { max-width: 880px; margin: 0 auto; padding: 56px 24px 96px; }
+  section + section { margin-top: 56px; }
+  h2 { font-size: 26px; margin: 0 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+
+  .about {
+    padding: 28px;
+    border-radius: var(--radius);
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+  .about p { margin: 0 0 12px; }
+  .about p:last-child { margin: 0; }
+  .note {
+    margin-top: 16px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: #fff4ef;
+    border-left: 4px solid var(--warm);
+    font-size: 15px;
+  }
+
+  .deal { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .deal .card {
+    padding: 24px;
+    border-radius: var(--radius);
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+  .deal h3 { margin: 0 0 12px; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+  .deal h3 .tag {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+  }
+  .deal .card.mine h3 .tag { background: #ffe6dd; color: #a8412a; }
+  .deal ul { margin: 0; padding-left: 20px; }
+  .deal li { margin: 6px 0; }
+  .deal small { color: var(--muted); }
+
+  /* ---------- form ---------- */
+  form { display: grid; gap: 28px; }
+  fieldset {
+    margin: 0;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+  }
+  legend {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px;
+    margin-left: -8px;
+    font-size: 19px;
+    font-weight: 700;
+  }
+  legend .num {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 14px;
+  }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .field { display: grid; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label, .field .label { font-weight: 600; font-size: 15px; }
+  .req { color: var(--warm); margin-left: 2px; }
+  .hint { font-size: 13px; color: var(--muted); }
+  input[type=text], input[type=email], input[type=url], textarea {
+    width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  textarea { min-height: 110px; resize: vertical; }
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .invalid input, .invalid textarea { border-color: var(--err); }
+  .err-msg { display: none; font-size: 13px; color: var(--err); }
+  .invalid .err-msg { display: block; }
+
+  .choices { display: flex; flex-wrap: wrap; gap: 10px; }
+  .choice { position: relative; }
+  .choice input { position: absolute; opacity: 0; pointer-events: none; }
+  .choice span {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .choice input:checked + span {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+  }
+  .choice input:focus-visible + span { box-shadow: 0 0 0 4px var(--accent-soft); }
+  .choices.stack { flex-direction: column; }
+  .choices.stack .choice span { border-radius: 12px; width: 100%; }
+  .invalid .choice span { border-color: #f0b7b0; }
+
+  .agree-list { display: grid; gap: 12px; }
+  .agree {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 14px;
+    padding: 18px;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .agree:hover { border-color: #cfc8f5; }
+  .agree input { position: absolute; opacity: 0; pointer-events: none; }
+  .box {
+    width: 26px;
+    height: 26px;
+    margin-top: 2px;
+    border: 2px solid #c9c2d6;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    transition: all .15s;
+  }
+  .box svg { width: 16px; height: 16px; opacity: 0; transform: scale(.6); transition: all .15s; }
+  .agree:has(input:checked) { border-color: var(--accent); background: #faf9ff; }
+  .agree:has(input:checked) .box { background: var(--accent); border-color: var(--accent); }
+  .agree:has(input:checked) .box svg { opacity: 1; transform: scale(1); }
+  .agree:has(input:focus-visible) { box-shadow: 0 0 0 4px var(--accent-soft); }
+  .agree.missing { border-color: var(--err); background: #fff7f6; }
+  .agree strong { display: block; margin-bottom: 4px; }
+  .agree p { margin: 0; font-size: 15px; color: #45414c; }
+  .agree p + p { margin-top: 6px; }
+  .agree .aside { font-size: 13px; color: var(--muted); }
+
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  .submit-bar {
+    position: sticky;
+    bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 14px 14px 22px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    box-shadow: 0 12px 30px rgba(29,27,34,.25);
+  }
+  .progress { display: flex; align-items: center; gap: 12px; font-size: 14px; color: #d9d4e6; }
+  .meter { width: 120px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.15); overflow: hidden; }
+  .meter i { display: block; height: 100%; width: 0; background: #ffb59f; transition: width .25s; }
+  button[type=submit] {
+    padding: 12px 28px;
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 700;
+    color: var(--ink);
+    background: #fff;
+    cursor: pointer;
+    transition: transform .15s, opacity .15s;
+  }
+  button[type=submit]:hover { transform: translateY(-1px); }
+  button[type=submit]:disabled { opacity: .6; cursor: wait; transform: none; }
+
+  .alert {
+    display: none;
+    padding: 16px 20px;
+    border-radius: 14px;
+    background: #fff1ef;
+    border: 1px solid #f3c3bc;
+    color: #8c2a20;
+  }
+  .alert.show { display: block; }
+  .alert ul { margin: 6px 0 0; padding-left: 20px; }
+
+  .done {
+    display: none;
+    text-align: center;
+    padding: 56px 28px;
+    border-radius: var(--radius);
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+  .done.show { display: block; }
+  .done .icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #e3f5ec;
+    color: var(--ok);
+  }
+  .done h2 { margin-bottom: 8px; }
+  .done p { color: var(--muted); margin: 0; }
+
+  footer { text-align: center; font-size: 13px; color: var(--muted); padding: 0 24px 40px; }
+
+  @media (max-width: 680px) {
+    .hero { padding: 64px 20px 56px; }
+    main { padding: 40px 16px 80px; }
+    .deal, .grid2 { grid-template-columns: 1fr; }
+    fieldset { padding: 22px 18px; }
+    .submit-bar { border-radius: 20px; padding: 12px 12px 12px 18px; }
+    .meter { width: 70px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wave" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <span class="eyebrow">Open Voicebank Project · 2026</span>
+    <h1>做一個<em>屬於你的</em>聲庫</h1>
+    <p class="lead">就像初音、夏語遙那樣，用你的歌聲訓練一套任何 P 主都能免費使用的歌聲合成聲庫。年底有閒置的 GPU 算力，先來問問大家的意願。</p>
+    <ul class="stats">
+      <li><strong>10 位</strong>預計名額</li>
+      <li><strong>免費</strong>互惠條件見下方</li>
+      <li><strong>DiffSinger</strong>搭配 OpenUtau</li>
+    </ul>
+    <a class="cta" href="#signup">填寫意願調查 ↓</a>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="about-h">
+    <h2 id="about-h">關於這個計畫</h2>
+    <p class="sub">發起人是誰、為什麼要做</p>
+    <div class="about">
+      <p>我是創作者與混音師，本職是音樂公司的軟體工程師。曾經幫多位百萬追蹤的藝人訓練聲庫，也幫過多位個人勢訓練。</p>
+      <p>藝人的聲庫是自用的、個人勢的還沒發表，所以目前沒辦法公開，但訓練品質請不用擔心。進一步洽談時會提供樣品帶試聽。</p>
+      <div class="note">如果報名超過十人，將會採甄選方式。每位 V 都是獨一無二的存在，我不喜歡把大家二分成兩組，但算力資源有限，還請見諒。</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="deal-h">
+    <h2 id="deal-h">互惠條件</h2>
+    <p class="sub">聲庫所有權歸你，但需要開源給大家免費使用</p>
+    <div class="deal">
+      <div class="card mine">
+        <h3>你需要提供 <span class="tag">YOU</span></h3>
+        <ul>
+          <li>約 2 小時高品質乾聲歌聲（約 40 首，可重複，可用歌回側錄）<br><small>主語言僅限中文或日文擇一</small></li>
+          <li>聲庫形象立繪授權<br><small>僅用於我的作品集</small></li>
+          <li>開源聲庫供大家免費使用<br><small>可附使用規約但不能收費，建議做角色差分</small></li>
+          <li>鏡像一份永久放在我的 GitHub<br><small>畢業也不移除</small></li>
+          <li>授權未來訓練開源 Vocoder</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>我會提供 <span class="tag">ME</span></h3>
+        <ul>
+          <li>GPU 算力</li>
+          <li>封裝完成、可直接在 OpenUtau 使用的聲庫</li>
+          <li>實驗報告</li>
+        </ul>
+        <p class="hint" style="margin-top:16px">可以販售周邊或募資，只是聲庫本身不能收費。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="signup" aria-labelledby="form-h">
+    <h2 id="form-h">意願調查</h2>
+    <p class="sub">標 <span class="req">*</span> 為必填，所有同意項目都需勾選才能送出</p>
+
+    <form id="form" novalidate>
+      <div class="hp" aria-hidden="true">
+        <label>網站 <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <fieldset>
+        <legend><span class="num">01</span>基本資料</legend>
+        <div class="grid2">
+          <div class="field" data-field="name">
+            <label for="name">稱呼／V 名<span class="req">*</span></label>
+            <input id="name" name="name" type="text" maxlength="60" autocomplete="nickname" required>
+            <span class="err-msg">請填寫稱呼</span>
+          </div>
+          <div class="field" data-field="email">
+            <label for="email">聯絡信箱<span class="req">*</span></label>
+            <input id="email" name="email" type="email" maxlength="120" autocomplete="email" required>
+            <span class="err-msg">請輸入有效的信箱</span>
+          </div>
+          <div class="field" data-field="discord">
+            <label for="discord">Discord ID<span class="req">*</span></label>
+            <input id="discord" name="discord" type="text" maxlength="40" autocomplete="off" required>
+            <span class="hint">請填使用者名稱，不是顯示名稱</span>
+            <span class="err-msg">請填寫 Discord ID</span>
+          </div>
+          <div class="field" data-field="lang">
+            <span class="label" id="lang-l">聲庫主語言<span class="req">*</span></span>
+            <div class="choices" role="radiogroup" aria-labelledby="lang-l">
+              <label class="choice"><input type="radio" name="lang" value="中文"><span>中文</span></label>
+              <label class="choice"><input type="radio" name="lang" value="日文"><span>日文</span></label>
+            </div>
+            <span class="err-msg">請選擇一種語言</span>
+          </div>
+          <div class="field full">
+            <label for="link">頻道或作品連結</label>
+            <input id="link" name="link" type="url" maxlength="300" placeholder="https://">
+            <span class="hint">選填，若需要甄選會作為參考</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="num">02</span>授權範圍與工作內容</legend>
+        <div class="agree-list">
+          <label class="agree">
+            <input type="checkbox" name="agree_ownership" value="yes">
+            <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+            <span>
+              <strong>聲庫所有權與開源</strong>
+              <p>訓練後的聲庫所有權歸你所有，但必須開源給大家免費使用。可以自訂使用規約，但不能收費；可以販售周邊或募資。</p>
+            </span>
+          </label>
+          <label class="agree">
+            <input type="checkbox" name="agree_github" value="yes">
+            <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+            <span>
+              <strong>GitHub 作品集鏡像</strong>
+              <p>聲庫會鏡像一份永久存放在我的 GitHub 作品集，即使你畢業也不會移除。</p>
+            </span>
+          </label>
+          <label class="agree">
+            <input type="checkbox" name="agree_art" value="yes">
+            <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+            <span>
+              <strong>形象立繪授權</strong>
+              <p>授權聲庫使用的形象立繪，僅用於我的作品集展示。</p>
+            </span>
+          </label>
+          <label class="agree">
+            <input type="checkbox" name="agree_vocoder" value="yes">
+            <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+            <span>
+              <strong>Vocoder 訓練授權</strong>
+              <p>授權我未來可能使用你的聲音訓練獨立的 Vocoder，這個 Vocoder 也會開源。資料不會提供給任何第三方 AI，只會經過我的程式清洗後，用我自己的顯示卡訓練。</p>
+              <p class="aside">目前使用的 Vocoder 來自大陸社群共同訓練的模型。因為授權等因素，希望有一天能有我們自主的模型，參與者會列入致謝名單。</p>
+            </span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="num">03</span>模型極限與訓練次數</legend>
+        <div class="agree-list">
+          <label class="agree">
+            <input type="checkbox" name="agree_limits" value="yes">
+            <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+            <span>
+              <strong>模型有其極限</strong>
+              <p>我了解模型不一定在所有情況（音域、唱法、語言、曲風等）都能表現得很完美。</p>
+            </span>
+          </label>
+          <label class="agree">
+            <input type="checkbox" name="agree_once" value="yes">
+            <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+            <span>
+              <strong>一般情況僅提供一次訓練</strong>
+              <p>我了解一般情況下只會訓練一次，請在提交前確認素材品質。</p>
+            </span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="num">04</span>素材提交</legend>
+        <div class="agree-list">
+          <label class="agree">
+            <input type="checkbox" name="agree_material" value="yes">
+            <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+            <span>
+              <strong>提交 2 小時以上的歌聲</strong>
+              <p>我同意提交 2 小時以上的高品質乾聲歌聲（約 40 首，可重複，可使用歌回側錄），主語言僅限中文或日文擇一。</p>
+            </span>
+          </label>
+        </div>
+
+        <div class="field" data-field="material" style="margin-top:24px">
+          <span class="label" id="mat-l">目前素材準備狀況<span class="req">*</span></span>
+          <div class="choices stack" role="radiogroup" aria-labelledby="mat-l">
+            <label class="choice"><input type="radio" name="material" value="已經有 2 小時以上的乾聲"><span>已經有 2 小時以上的乾聲</span></label>
+            <label class="choice"><input type="radio" name="material" value="有一部分，需要再補錄"><span>有一部分，需要再補錄</span></label>
+            <label class="choice"><input type="radio" name="material" value="尚未開始，需要另外錄製"><span>尚未開始，需要另外錄製</span></label>
+          </div>
+          <span class="err-msg">請選擇目前狀況</span>
+        </div>
+
+        <div class="field" style="margin-top:24px">
+          <label for="message">想說的話或問題</label>
+          <textarea id="message" name="message" maxlength="2000" placeholder="選填"></textarea>
+        </div>
+      </fieldset>
+
+      <div class="alert" id="alert" role="alert"></div>
+
+      <div class="submit-bar">
+        <div class="progress">
+          <span id="count">已同意 0 / 7</span>
+          <span class="meter" aria-hidden="true"><i id="meter"></i></span>
+        </div>
+        <button type="submit" id="submit">送出</button>
+      </div>
+    </form>
+
+    <div class="done" id="done" tabindex="-1">
+      <div class="icon"><svg width="34" height="34" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3.2 3L13 4.5"/></svg></div>
+      <h2>收到了，謝謝你！</h2>
+      <p>我會再透過信箱或 Discord 與你聯繫。<br>若報名超過十人將進行甄選，結果也會個別通知。</p>
+    </div>
+  </section>
+</main>
+
+<footer>Open Voicebank Project · DiffSinger × OpenUtau</footer>
+
+<script>
+  // 部署 Apps Script Web App 後，把網址貼在這裡
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwqqUXGHRSVDb-oLpxiT6tX250pEXntR1uM3IBdHD3RrzSHbIXoPHEUHF1DSrpxsHk5/exec';
+
+  const form = document.getElementById('form');
+  const alertBox = document.getElementById('alert');
+  const submitBtn = document.getElementById('submit');
+  const agreeBoxes = [...form.querySelectorAll('.agree input')];
+
+  // 音波動畫
+  const wave = document.querySelector('.wave');
+  for (let i = 0; i < 28; i++) {
+    const s = document.createElement('span');
+    s.style.height = (30 + Math.random() * 90) + 'px';
+    s.style.animationDelay = (-Math.random() * 1.6) + 's';
+    wave.appendChild(s);
+  }
+
+  function updateProgress() {
+    const n = agreeBoxes.filter(b => b.checked).length;
+    document.getElementById('count').textContent = `已同意 ${n} / ${agreeBoxes.length}`;
+    document.getElementById('meter').style.width = (n / agreeBoxes.length * 100) + '%';
+  }
+  agreeBoxes.forEach(b => b.addEventListener('change', () => {
+    b.closest('.agree').classList.remove('missing');
+    updateProgress();
+  }));
+  form.addEventListener('input', e => {
+    const f = e.target.closest('.field');
+    if (f) f.classList.remove('invalid');
+  });
+
+  function validate() {
+    const errors = [];
+    const mark = (key, ok, msg) => {
+      const el = form.querySelector(`[data-field="${key}"]`);
+      el.classList.toggle('invalid', !ok);
+      if (!ok) errors.push({ el, msg });
+    };
+    const v = k => (form.elements[k].value || '').trim();
+    mark('name', !!v('name'), '請填寫稱呼');
+    mark('email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')), '信箱格式不正確');
+    mark('discord', !!v('discord'), '請填寫 Discord ID');
+    mark('lang', !!form.querySelector('[name=lang]:checked'), '請選擇主語言');
+    mark('material', !!form.querySelector('[name=material]:checked'), '請選擇素材準備狀況');
+    agreeBoxes.forEach(b => {
+      const card = b.closest('.agree');
+      card.classList.toggle('missing', !b.checked);
+      if (!b.checked) errors.push({ el: card, msg: '需同意：' + card.querySelector('strong').textContent });
+    });
+    return errors;
+  }
+
+  function showErrors(msgs) {
+    alertBox.innerHTML = '<strong>還有幾個地方需要補上</strong><ul>' +
+      msgs.map(m => `<li>${m.replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}</li>`).join('') + '</ul>';
+    alertBox.classList.add('show');
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    alertBox.classList.remove('show');
+    const errors = validate();
+    if (errors.length) {
+      showErrors(errors.map(x => x.msg));
+      errors[0].el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    if (!ENDPOINT) {
+      showErrors(['表單尚未接上後端（ENDPOINT 未設定）']);
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = '送出中…';
+    try {
+      const body = new URLSearchParams(new FormData(form));
+      const res = await fetch(ENDPOINT, { method: 'POST', body });
+      const data = await res.json();
+      if (!data.ok) throw new Error((data.errors || ['送出失敗']).join('\n'));
+      form.style.display = 'none';
+      const done = document.getElementById('done');
+      done.classList.add('show');
+      done.focus();
+      done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (err) {
+      showErrors(String(err.message || err).split('\n').concat(['如果一直失敗，請改用 Discord 私訊我']));
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = '送出';
+    }
+  });
+</script>
+</body>
+</html>
