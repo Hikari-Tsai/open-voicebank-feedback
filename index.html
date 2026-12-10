@@ -215,6 +215,33 @@
   .deal li { margin: 6px 0; }
   .deal small { color: var(--muted); }
 
+  .spec {
+    margin-top: 16px;
+    padding: 24px;
+    border-radius: var(--radius);
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+  .spec h3 { margin: 0 0 12px; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+  .spec .tag {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #e3f5ec;
+    color: #17694a;
+  }
+  .spec dl { margin: 0; }
+  .spec dl > div {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px dashed var(--line);
+  }
+  .spec dl > div:first-child { border-top: 0; padding-top: 4px; }
+  .spec dt { font-weight: 700; color: var(--muted); font-size: 14px; padding-top: 1px; }
+  .spec dd { margin: 0; }
+
   /* ---------- form ---------- */
   form { display: grid; gap: 28px; }
   fieldset {
@@ -470,6 +497,32 @@
         <p class="hint" style="margin-top:16px">PS: 你可以販售周邊或募資，只是聲庫本身不能收費。</p>
       </div>
     </div>
+
+    <div class="spec" id="spec">
+      <h3>素材規格 <span class="tag">FILE</span></h3>
+      <dl>
+        <div>
+          <dt>格式</dt>
+          <dd>WAV 單聲道，<strong>24 bit / 48 kHz 最佳</strong>，也可以收 16 bit / 44.1 kHz</dd>
+        </div>
+        <div>
+          <dt>長度</dt>
+          <dd>請用小工具量測檔案總長度，確認超過 2 小時</dd>
+        </div>
+        <div>
+          <dt>乾聲</dt>
+          <dd>檔案務必維持乾聲，<strong>絕對不可以有 Reverb 等空間效果器</strong></dd>
+        </div>
+        <div>
+          <dt>雜談</dt>
+          <dd>歌回中如果有雜談，請預先剪掉，避免品質降低</dd>
+        </div>
+        <div>
+          <dt>整理</dt>
+          <dd>不用按歌曲整理，直接側錄一軌或切開都可以，甚至 DAW 裡唱錯、失敗、重複唱的檔案都可以給我</dd>
+        </div>
+      </dl>
+    </div>
   </section>
 
   <section id="signup" aria-labelledby="form-h">
@@ -591,6 +644,7 @@
             <span>
               <strong>提交 2 小時以上的歌聲（越多越好）</strong>
               <p>我同意提交 2 小時以上的高品質乾聲歌聲，越多越好（約 40 首起，可重複，可使用歌回側錄或是從 DAW 抽出演唱檔案），主語言僅限中文或日文擇一。</p>
+              <p class="aside">檔案需符合上方的<a href="#spec">素材規格</a>：WAV 單聲道、維持乾聲、不可有 Reverb 等空間效果。</p>
             </span>
           </label>
         </div>
