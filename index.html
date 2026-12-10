@@ -591,7 +591,7 @@
               <label class="choice"><input type="radio" name="adult" value="否"><span>否</span></label>
             </div>
             <span class="hint">本專案不接受 18 歲以下的投稿</span>
-            <span class="err-msg">請選擇是否年滿 18 歲</span>
+            <span class="err-msg" id="adult-err">請選擇是否年滿 18 歲</span>
           </div>
           <div class="field full">
             <label for="link">頻道或作品連結</label>
@@ -741,6 +741,15 @@
     b.closest('.agree').classList.remove('missing');
     updateProgress();
   }));
+  // 未滿 18 歲：選了「否」就立刻顯示紅字，送出時也會擋下
+  const UNDERAGE_MSG = '很抱歉，本專案不接受 18 歲以下的投稿';
+  form.querySelectorAll('[name=adult]').forEach(r => r.addEventListener('change', () => {
+    const field = form.querySelector('[data-field="adult"]');
+    const under = r.checked && r.value === '否';
+    document.getElementById('adult-err').textContent = UNDERAGE_MSG;
+    field.classList.toggle('invalid', under);
+  }));
+
   form.addEventListener('input', e => {
     const f = e.target.closest('.field');
     if (f) f.classList.remove('invalid');
@@ -758,7 +767,10 @@
     mark('email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')), '信箱格式不正確');
     mark('discord', !!v('discord'), '請填寫 Discord ID');
     mark('lang', !!form.querySelector('[name=lang]:checked'), '請選擇主語言');
-    mark('adult', !!form.querySelector('[name=adult]:checked'), '請選擇是否年滿 18 歲');
+    const adultSel = form.querySelector('[name=adult]:checked');
+    const adultMsg = !adultSel ? '請選擇是否年滿 18 歲' : UNDERAGE_MSG;
+    document.getElementById('adult-err').textContent = adultMsg;
+    mark('adult', !!adultSel && adultSel.value === '是', adultMsg);
     mark('material', !!form.querySelector('[name=material]:checked'), '請選擇素材準備狀況');
     agreeBoxes.forEach(b => {
       const card = b.closest('.agree');
