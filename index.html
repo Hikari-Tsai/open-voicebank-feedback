@@ -179,14 +179,14 @@
     border: 1px solid var(--line);
   }
   .ou > p { margin: 0 0 12px; }
-  .cmp-wrap { overflow-x: auto; margin: 20px 0 0; }
-  .cmp { width: 100%; min-width: 760px; border-collapse: separate; border-spacing: 0; font-size: 14.5px; line-height: 1.6; }
+  .cmp-wrap { overflow-x: auto; margin: 12px 0 0; padding-bottom: 6px; scrollbar-width: thin; scrollbar-color: #c9c2d6 transparent; }
+  .cmp { width: 100%; min-width: 1080px; border-collapse: separate; border-spacing: 0; font-size: 14.5px; line-height: 1.6; }
   .cmp th, .cmp td { padding: 11px 12px; text-align: left; vertical-align: top; border-top: 1px dashed var(--line); }
   .cmp thead th { border-top: 0; font-size: 15px; padding-top: 4px; }
   .cmp tbody th { width: 92px; color: var(--muted); font-weight: 700; font-size: 14px; white-space: nowrap; }
   .cmp .ou-col { background: var(--accent-soft); }
   .cmp tbody th, .cmp thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--paper); }
-  .swipe-hint { display: none; margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+  .swipe-hint { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
   .cmp thead .ou-col { color: var(--accent-ink); border-radius: 12px 12px 0 0; padding-top: 10px; }
   .cmp tbody tr:last-child .ou-col { border-radius: 0 0 12px 12px; }
   .cmp td strong { display: block; }
@@ -488,7 +488,6 @@
     .submit-bar { border-radius: 20px; padding: 12px 12px 12px 18px; }
     .meter { width: 70px; }
     .ou { padding: 22px 18px; }
-    .swipe-hint { display: block; }
     .cmp tbody th { width: 76px; padding-left: 0; }
     .cmp thead th:first-child { padding-left: 0; }
   }
@@ -537,7 +536,7 @@
     <div class="ou">
       <p>OpenUtau 是一套<strong>免費、開源</strong>的歌聲合成編輯器，Windows、macOS、Linux 都能用。在編輯器裡輸入音符和歌詞，聲庫就會照著唱出來。它延續了 UTAU 的社群和聲庫，也支援 DiffSinger 這類 AI 聲庫。這次訓練出來的聲庫，就是放進 OpenUtau 使用。</p>
 
-      <p class="swipe-hint" aria-hidden="true">表格可以左右滑動 →</p>
+      <p class="swipe-hint" aria-hidden="true">表格可以左右捲動 →</p>
       <div class="cmp-wrap">
         <table class="cmp">
           <thead>
