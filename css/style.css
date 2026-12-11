@@ -478,7 +478,9 @@
   .lightbox-close:hover { background: rgba(0,0,0,.75); }
   .video-frame { aspect-ratio: 16 / 9; width: 100%; max-height: calc(92vh - 52px); background: #000; }
   .video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
-  .video-box .lightbox-close { z-index: 1; }
+  .video-box .lightbox-close { top: auto; bottom: 8px; right: 10px; width: 32px; height: 32px; background: rgba(255,255,255,.12); }
+  .video-box .lightbox-close:hover { background: rgba(255,255,255,.24); }
+  .video-box .lightbox-caption { padding-right: 56px; }
   .lightbox-caption a { color: #c9c2ff; }
   .agree .opt { margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--tint); color: var(--muted); font-size: 12px; font-weight: 500; vertical-align: 2px; white-space: nowrap; display: inline-block; }
 
