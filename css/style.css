@@ -450,6 +450,11 @@
   .agree .opt { margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--tint); color: var(--muted); font-size: 12px; font-weight: 500; vertical-align: 2px; white-space: nowrap; display: inline-block; }
 
   .agree-list { display: grid; gap: 12px; }
+  .q-card { gap: 10px; padding: 18px 18px 18px 60px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; }
+  .q-card .q-desc { margin: 0; font-size: 14px; color: #4a4960; line-height: 1.6; }
+  .q-card .aside { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .q-card.invalid { border-color: var(--err); }
+  .q-card:has(input:checked) { border-color: var(--accent); background: var(--tint); }
   .agree {
     display: grid;
     grid-template-columns: 28px 1fr;
@@ -573,3 +578,5 @@
     html { scroll-behavior: auto; }
   }
 
+
+@media (max-width: 640px) { .q-card { padding-left: 18px; } }

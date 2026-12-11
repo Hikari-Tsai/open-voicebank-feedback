@@ -179,15 +179,16 @@
             </button>
             <p class="art-hint">點圖片可以放大</p>
           </div>
-          <label class="agree optional">
-            <input type="checkbox" name="custom_terms" value="yes">
-            <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
-            <span>
-              <strong>4. 我有自訂規約的額外條款<span class="opt">選填（如果有）</span></strong>
-              <p>如果有額外條款，勾選後下方會出現填寫欄位；若無請略過。</p>
-              <p class="aside">參考：<a href="https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/TERMS_OF_USE.md" target="_blank" rel="noopener">全體共通規約</a>（所有聲庫都適用）、<a href="https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/topa/ja-normal/TERMS.md" target="_blank" rel="noopener">個別規約範本</a>（各聲庫追加的條款）</p>
-            </span>
-          </label>
+          <div class="field q-card" data-field="custom_terms">
+            <span class="label" id="ct-l">4. 是否有自訂個別條款？<span class="req">*</span></span>
+            <p class="q-desc">所有聲庫都會附上全體共通規約；若想再追加只屬於你的聲庫的條款，請選「有」，下方會出現填寫欄位。</p>
+            <div class="choices" role="radiogroup" aria-labelledby="ct-l">
+              <label class="choice"><input type="radio" name="custom_terms" value="yes"><span>有</span></label>
+              <label class="choice"><input type="radio" name="custom_terms" value="no"><span>沒有</span></label>
+            </div>
+            <p class="aside">參考：<a href="https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/TERMS_OF_USE.md" target="_blank" rel="noopener">全體共通規約</a>（所有聲庫都適用）、<a href="https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/topa/ja-normal/TERMS.md" target="_blank" rel="noopener">個別規約範本</a>（各聲庫追加的條款）</p>
+            <span class="err-msg">請選擇是否有自訂個別條款</span>
+          </div>
         </div>
 
         <div class="field" data-field="method" style="margin-top:24px">
@@ -232,10 +233,10 @@
         </div>
 
         <div class="field" data-field="terms" id="terms-field" style="margin-top:24px" hidden>
-          <label for="terms">自訂規約額外條款<span class="req">*</span></label>
+          <label for="terms">自訂個別條款<span class="req">*</span></label>
           <textarea id="terms" name="terms" maxlength="2000" placeholder="請寫下想在制式規約之外追加的條款"></textarea>
           <span class="hint">回傳素材時會再次確認規約。所有聲庫都會附上<a href="https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/TERMS_OF_USE.md" target="_blank" rel="noopener">全體共通規約</a>，這裡寫的是你的聲庫額外追加的個別條款，可以參考這份<a href="https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/topa/ja-normal/TERMS.md" target="_blank" rel="noopener">個別規約範本</a>。</span>
-          <span class="err-msg">有勾選第 4 項，請在這裡寫下額外條款</span>
+          <span class="err-msg">選了有自訂個別條款，請在這裡寫下條款內容</span>
         </div>
 
         <div class="field" style="margin-top:24px">
@@ -307,11 +308,12 @@
   }));
   // 第 4 項：勾選後才顯示自訂條款欄位
   const termsField = document.getElementById('terms-field');
-  form.elements.custom_terms.addEventListener('change', e => {
-    termsField.hidden = !e.target.checked;
+  const hasTerms = () => (form.querySelector('[name=custom_terms]:checked') || {}).value === 'yes';
+  form.querySelectorAll('[name=custom_terms]').forEach(r => r.addEventListener('change', () => {
+    termsField.hidden = !hasTerms();
     termsField.classList.remove('invalid');
-    if (e.target.checked) form.elements.terms.focus({ preventScroll: true });
-  });
+    if (hasTerms()) form.elements.terms.focus({ preventScroll: true });
+  }));
   form.elements.uploaded.addEventListener('change', e => e.target.closest('.agree').classList.remove('missing'));
 
   // 立繪示意圖：點縮圖彈窗放大，點背景、關閉鈕或按 Esc 關閉
@@ -357,7 +359,8 @@
       up.closest('.agree').classList.toggle('missing', !up.checked);
       if (!up.checked) errors.push({ el: up.closest('.agree'), msg: '請在上傳完成後勾選「我已經上傳完成」' });
     }
-    if (form.elements.custom_terms.checked) mark('terms', !!v('terms'), '有勾選自訂規約，請寫下額外條款');
+    mark('custom_terms', !!form.querySelector('[name=custom_terms]:checked'), '請選擇是否有自訂個別條款');
+    if (hasTerms()) mark('terms', !!v('terms'), '選了有自訂個別條款，請寫下條款內容');
     agreeBoxes.forEach(b => {
       const card = b.closest('.agree');
       card.classList.toggle('missing', !b.checked);
@@ -390,7 +393,7 @@
     submitBtn.textContent = '送出中…';
     try {
       const body = new URLSearchParams(new FormData(form));
-      if (!form.elements.custom_terms.checked) body.delete('terms');
+      if (!hasTerms()) body.delete('terms');
       const res = await fetch(ENDPOINT, { method: 'POST', body });
       const data = await res.json();
       if (!data.ok) throw new Error((data.errors || ['送出失敗']).join('\n'));
