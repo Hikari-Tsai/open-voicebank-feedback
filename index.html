@@ -180,7 +180,7 @@
   }
   .ou > p { margin: 0 0 12px; }
   .cmp-wrap { overflow-x: auto; margin: 20px 0 0; }
-  .cmp { width: 100%; min-width: 600px; border-collapse: separate; border-spacing: 0; font-size: 14.5px; line-height: 1.6; }
+  .cmp { width: 100%; min-width: 720px; border-collapse: separate; border-spacing: 0; font-size: 14.5px; line-height: 1.6; }
   .cmp th, .cmp td { padding: 11px 12px; text-align: left; vertical-align: top; border-top: 1px dashed var(--line); }
   .cmp thead th { border-top: 0; font-size: 15px; padding-top: 4px; }
   .cmp tbody th { width: 92px; color: var(--muted); font-weight: 700; font-size: 14px; white-space: nowrap; }
@@ -535,18 +535,19 @@
       <div class="cmp-wrap">
         <table class="cmp">
           <thead>
-            <tr><th scope="col"><span class="visually-hidden">項目</span></th><th scope="col" class="ou-col">OpenUtau</th><th scope="col">VOCALOID</th><th scope="col">Synthesizer V</th></tr>
+            <tr><th scope="col"><span class="visually-hidden">項目</span></th><th scope="col" class="ou-col">OpenUtau</th><th scope="col">VOCALOID</th><th scope="col">Synthesizer V</th><th scope="col">VoiSona</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">開發者</th><td class="ou-col">社群開源專案</td><td>Yamaha</td><td>Dreamtonics</td></tr>
-            <tr><th scope="row">編輯器</th><td class="ou-col">免費、開源</td><td>付費</td><td>有免費版，完整功能要付費</td></tr>
-            <tr><th scope="row">聲庫來源</th><td class="ou-col">大量免費聲庫，也有付費聲庫</td><td>多為廠商販售</td><td>多為廠商販售</td></tr>
-            <tr><th scope="row">誰能做聲庫</th><td class="ou-col">任何人都可以</td><td>要和廠商合作</td><td>要和廠商合作</td></tr>
-            <tr><th scope="row">AI 聲庫</th><td class="ou-col">DiffSinger 等開源模型</td><td>VOCALOID:AI（VOCALOID6 起）</td><td>以 AI 聲庫為主力</td></tr>
+            <tr><th scope="row">開發者</th><td class="ou-col">社群開源專案</td><td>Yamaha</td><td>Dreamtonics</td><td>Techno-Speech</td></tr>
+            <tr><th scope="row">編輯器</th><td class="ou-col">免費、開源</td><td>付費</td><td>有免費版，完整功能要付費</td><td>免費</td></tr>
+            <tr><th scope="row">聲庫來源</th><td class="ou-col">大量免費聲庫，也有付費聲庫</td><td>多為廠商販售</td><td>多為廠商販售</td><td>多為廠商販售</td></tr>
+            <tr><th scope="row">誰能做聲庫</th><td class="ou-col">任何人都可以</td><td>要和廠商合作</td><td>要和廠商合作</td><td>要和廠商合作</td></tr>
+            <tr><th scope="row">AI 聲庫</th><td class="ou-col">DiffSinger 等開源模型</td><td>VOCALOID:AI（VOCALOID6 起）</td><td>以 AI 聲庫為主力</td><td>全部為 AI 聲庫（CeVIO AI 的歌唱技術延伸）</td></tr>
             <tr><th scope="row">技術</th>
               <td class="ou-col"><strong>依聲庫而定</strong><small>傳統 UTAU 聲庫：取樣拼接 + DSP</small><small>DiffSinger：神經網路（聲學模型 + 神經網路 Vocoder）</small></td>
               <td><strong>混合</strong><small>傳統聲庫：取樣拼接 + DSP</small><small>VOCALOID:AI：神經網路</small></td>
               <td><strong>混合</strong><small>神經網路結合 DSP 演算法，實現高速推論</small></td>
+              <td><strong>神經網路</strong></td>
             </tr>
           </tbody>
         </table>
