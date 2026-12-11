@@ -426,11 +426,19 @@
   .choices.stack .choice input:not(:checked) + span { color: var(--muted); }
   .choices.stack .choice input:not(:checked) + span strong { color: var(--ink); }
 
-  .upload-panel { margin-top: 16px; padding: 20px; border-radius: 14px; background: var(--tint); border: 1px solid #ebe8fb; }
-  .upload-panel[hidden] { display: none; }
+  /* 上傳方式：手風琴，選了往下展開，換選時往上收起 */
+  .acc-item { border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; transition: border-color .2s; }
+  .acc-item.open { border-color: var(--accent); }
+  .accordion .acc-item .choice span { border: 0; border-radius: 0; }
+  .invalid .acc-item { border-color: #f0b7b0; }
+  .acc-body { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .35s ease, visibility 0s linear .35s; }
+  .acc-item.open .acc-body { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .35s ease, visibility 0s; }
+  .acc-clip { min-height: 0; overflow: hidden; }
+  .acc-inner { padding: 18px 20px 20px; background: var(--tint); opacity: 0; transform: translateY(-6px); transition: opacity .25s ease, transform .35s ease; }
+  .acc-item.open .acc-inner { opacity: 1; transform: none; }
   .field[hidden] { display: none; }
   .upload-lead { margin: 0 0 4px; font-size: 15px; color: #4a4960; }
-  .upload-panel .tool-btn { margin-top: 8px; }
+  .acc-inner .tool-btn { margin-top: 8px; }
   .agree .tool-btn { margin-top: 12px; }
   .art-spec { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; color: #4a4960; }
   .art-spec li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
@@ -582,6 +590,7 @@
     .cmp thead th:first-child { padding-left: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
+    .acc-body, .acc-inner, .acc-item { transition: none; }
     * { animation: none !important; transition: none !important; }
     html { scroll-behavior: auto; }
   }
