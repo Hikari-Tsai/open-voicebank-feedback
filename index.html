@@ -757,7 +757,7 @@
             <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
             <span>
               <strong>聲庫所有權與開源</strong>
-              <p>訓練後的聲庫所有權歸你所有，但必須開源給大家免費使用。可以自訂使用規約，但不能收費；可以販售周邊或募資。</p>
+              <p>我了解訓練後的聲庫所有權歸我所有，但必須開源給大家免費使用。我可以自訂使用規約，但聲庫本身不能收費；周邊販售或募資則不受限制。</p>
             </span>
           </label>
           <label class="agree">
@@ -765,7 +765,7 @@
             <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
             <span>
               <strong>GitHub 作品集鏡像</strong>
-              <p>聲庫會鏡像一份永久存放在我的 GitHub 作品集，即使你畢業也不會移除。</p>
+              <p>我同意聲庫鏡像一份永久存放在 Hikari 的 GitHub 作品集，即使我畢業也不會移除。</p>
             </span>
           </label>
           <label class="agree">
@@ -773,7 +773,7 @@
             <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
             <span>
               <strong>形象立繪授權</strong>
-              <p>授權聲庫使用的形象立繪，僅用於我的作品集與聲庫圖示。</p>
+              <p>我授權聲庫使用的形象立繪，僅用於 Hikari 的作品集與聲庫圖示。</p>
             </span>
           </label>
           <label class="agree">
@@ -781,9 +781,9 @@
             <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
             <span>
               <strong>Vocoder 訓練授權</strong>
-              <p>授權我未來可能使用你的聲音訓練獨立的 Vocoder，這個 Vocoder 也會開源。資料不會提供給任何第三方 AI，只會經過我的程式清洗後，用我自己的顯示卡訓練。</p>
+              <p>我授權 Hikari 未來可能使用我的聲音訓練獨立的 Vocoder，這個 Vocoder 也會開源。我的資料不會提供給任何第三方 AI，只會經過 Hikari 的程式清洗後，用 Hikari 自己的顯示卡訓練。</p>
               <p>Vocoder 是模型輸出的頻譜圖轉換為歌聲的解碼過程，類似傅立葉逆變換。Vocoder 是去識別化的通用模型，所有人共用同一隻解碼器。這裡的 Vocoder 不是音樂製作中的機器人聲效果器。</p>
-              <p class="aside">目前使用的 Vocoder 來自大陸社群共同訓練的模型。因為授權等因素，希望有一天能有我們自主的模型，參與者會列入致謝名單。</p>
+              <p class="aside">目前使用的 Vocoder 來自大陸社群共同訓練的模型。因為授權等因素，希望有一天能有自主訓練的開源模型，參與者會列入致謝名單。</p>
             </span>
           </label>
         </div>
@@ -806,7 +806,7 @@
             <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
             <span>
               <strong>一般情況僅提供一次訓練</strong>
-              <p>我了解一般情況下只會訓練一次，請在提交前確認素材品質。</p>
+              <p>我了解一般情況下只會訓練一次，我會在提交前確認素材品質。</p>
             </span>
           </label>
         </div>
@@ -856,7 +856,7 @@
     <div class="done" id="done" tabindex="-1">
       <div class="icon"><svg width="34" height="34" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3.2 3L13 4.5"/></svg></div>
       <h2>收到了，謝謝你！</h2>
-      <p>我之後會透過 Discord 與你聯繫。<br>若報名超過十人將進行甄選，結果也會個別通知。</p>
+      <p>Hikari 之後會透過 Discord 與你聯繫。<br>若報名超過十人將進行甄選，結果也會個別通知。</p>
     </div>
   </section>
 </main>
@@ -962,7 +962,7 @@
       done.focus();
       done.scrollIntoView({ behavior: 'smooth', block: 'center' });
     } catch (err) {
-      showErrors(String(err.message || err).split('\n').concat(['如果一直失敗，請改用 Discord 私訊我']));
+      showErrors(String(err.message || err).split('\n').concat(['如果一直失敗，請改用 Discord 私訊 Hikari']));
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = '送出';
