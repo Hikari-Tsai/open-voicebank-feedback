@@ -436,7 +436,9 @@
   .art-thumb { display: flex; align-items: center; gap: 12px; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); cursor: zoom-in; font: inherit; text-align: left; color: inherit; transition: border-color .15s, box-shadow .15s; }
   .art-thumb:hover, .art-thumb:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); outline: none; }
   .art-thumb img { display: block; width: 96px; height: 56px; object-fit: cover; border-radius: 7px; }
-  .art-thumb span { font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .art-thumb > span:not(.thumb-wrap) { font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .thumb-wrap { position: relative; flex: none; display: block; }
+  .tag-demo { position: absolute; left: 4px; bottom: 4px; padding: 1px 6px; border-radius: 5px; background: rgba(22,21,42,.78); color: #fff; font-size: 11px; font-style: normal; line-height: 1.5; letter-spacing: .04em; }
   .art-thumb strong { display: block; color: var(--ink); font-size: 14px; }
   .method-note { margin: 0 0 4px; font-size: 14px; color: #4a4960; line-height: 1.6; }
   .art-hint { flex-basis: 100%; margin: 0; font-size: 12px; color: var(--muted); }
