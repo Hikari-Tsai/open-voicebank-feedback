@@ -2,7 +2,8 @@
 
 開源聲庫計畫的意願調查頁面。
 
-**網址：<https://hikari-tsai.github.io/open-voicebank-feedback/>**
+- **計畫說明**：<https://hikari-tsai.github.io/open-voicebank-feedback/>
+- **意願調查表單**：<https://hikari-tsai.github.io/open-voicebank-feedback/signup/>
 
 ## 這個計畫在做什麼
 
@@ -26,14 +27,16 @@
 | 授權 | 你需要提供／我會提供／你需要授權 |
 | 隨聲庫附帶使用規約 | 規約重點：防冒用、內容限制、爭議話題、二次訓練、商業使用、違規處理 |
 | 素材規格 | WAV 格式、2 小時以上、乾聲、雜談處理、檔案整理方式 |
-| 意願調查 | 基本資料、各項同意事項、素材準備狀況 |
+| 意願調查 | 前往表單頁面的按鈕 |
+
+表單在獨立的 `/signup/` 頁面，內容包含基本資料、各項同意事項（以聲音提供者的第一人稱撰寫）與素材準備狀況。
 
 完整的使用規約範本在 [svs-voicebank-release](https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/TERMS_OF_USE.md)。
 
 ## 技術架構
 
 ```
-index.html（GitHub Pages）
+signup/index.html（GitHub Pages）
    │  fetch POST（URLSearchParams）
    ▼
 Google Apps Script Web App
@@ -42,7 +45,7 @@ Google Apps Script Web App
 Google Sheet（只有計畫發起人看得到）
 ```
 
-- **前端**：單一個 `index.html`，HTML／CSS／JavaScript 都寫在裡面，不需要建置工具。
+- **前端**：兩個靜態頁面共用一份 `css/style.css`，表單邏輯寫在 `signup/index.html` 裡，不需要建置工具。
 - **後端**：Google Apps Script Web App，不在這個 repo 裡。它會在伺服器端再驗證一次必填欄位和同意事項，再把資料寫進 Google Sheet。
 - **防垃圾訊息**：表單裡有一個隱藏的 honeypot 欄位，機器人填了就會被擋下。
 
@@ -50,8 +53,10 @@ Google Sheet（只有計畫發起人看得到）
 
 ```
 .
-├── index.html     頁面本體（內容、樣式、表單邏輯）
-├── img/logos/     比較表用的各家產品圖示
+├── index.html          計畫說明頁
+├── signup/index.html   意願調查表單頁（含送出邏輯）
+├── css/style.css       兩個頁面共用的樣式
+├── img/logos/          比較表用的各家產品圖示
 ├── README.md
 └── LICENSE
 ```
@@ -64,7 +69,7 @@ Google Sheet（只有計畫發起人看得到）
 python3 -m http.server 8765
 ```
 
-然後打開 <http://localhost:8765/>。
+然後打開 <http://localhost:8765/>，表單在 <http://localhost:8765/signup/>。
 
 注意：本機預覽送出的表單一樣會寫進正式的 Google Sheet，測試完記得把測試資料刪掉。
 
