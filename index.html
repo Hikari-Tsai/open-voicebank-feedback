@@ -191,6 +191,10 @@
   .cmp tbody tr:last-child .ou-col { border-radius: 0 0 12px 12px; }
   .cmp td strong { display: block; }
   .brand { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; line-height: 1.3; }
+  a.brand { color: inherit; text-decoration: none; }
+  a.brand .brand-name { border-bottom: 1px solid transparent; transition: border-color .15s, color .15s; }
+  a.brand:hover .brand-name { color: var(--accent-ink); border-bottom-color: currentColor; }
+  a.brand .ext { color: var(--accent); font-weight: 400; }
   .brand .logo { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; overflow: hidden; border: 1px solid var(--line); }
   .brand .logo img { width: 72%; height: 72%; object-fit: contain; }
   .brand .logo.full img { width: 100%; height: 100%; }
@@ -540,7 +544,7 @@
       <div class="cmp-wrap">
         <table class="cmp">
           <thead>
-            <tr><th scope="col"><span class="visually-hidden">項目</span></th><th scope="col" class="ou-col"><span class="brand"><span class="logo full"><img src="img/logos/openutau.svg" alt="" width="28" height="28"></span>OpenUtau</span></th><th scope="col"><span class="brand"><span class="logo full"><img src="img/logos/vocaloid.png" alt="" width="28" height="28"></span>VOCALOID</span></th><th scope="col"><span class="brand"><span class="logo dark"><img src="img/logos/synthesizerv.svg" alt="" width="28" height="28"></span>Synthesizer V</span></th><th scope="col"><span class="brand"><span class="logo light"><img src="img/logos/voisona.svg" alt="" width="28" height="28"></span>VoiSona</span></th><th scope="col"><span class="brand"><span class="logo dark"><img src="img/logos/acestudio.png" alt="" width="28" height="28"></span>ACE Studio</span></th></tr>
+            <tr><th scope="col"><span class="visually-hidden">項目</span></th><th scope="col" class="ou-col"><a class="brand" href="https://www.openutau.com/" target="_blank" rel="noopener"><span class="logo full"><img src="img/logos/openutau.svg" alt="" width="28" height="28"></span><span class="brand-name">OpenUtau<span class="ext" aria-hidden="true"> ↗</span></span></a></th><th scope="col"><a class="brand" href="https://www.vocaloid.com/" target="_blank" rel="noopener"><span class="logo full"><img src="img/logos/vocaloid.png" alt="" width="28" height="28"></span><span class="brand-name">VOCALOID<span class="ext" aria-hidden="true"> ↗</span></span></a></th><th scope="col"><a class="brand" href="https://dreamtonics.com/synthesizerv/" target="_blank" rel="noopener"><span class="logo dark"><img src="img/logos/synthesizerv.svg" alt="" width="28" height="28"></span><span class="brand-name">Synthesizer V<span class="ext" aria-hidden="true"> ↗</span></span></a></th><th scope="col"><a class="brand" href="https://voisona.com/" target="_blank" rel="noopener"><span class="logo light"><img src="img/logos/voisona.svg" alt="" width="28" height="28"></span><span class="brand-name">VoiSona<span class="ext" aria-hidden="true"> ↗</span></span></a></th><th scope="col"><a class="brand" href="https://acestudio.ai/" target="_blank" rel="noopener"><span class="logo dark"><img src="img/logos/acestudio.png" alt="" width="28" height="28"></span><span class="brand-name">ACE Studio<span class="ext" aria-hidden="true"> ↗</span></span></a></th></tr>
           </thead>
           <tbody>
             <tr><th scope="row">開發者</th><td class="ou-col">社群開源專案</td><td>Yamaha</td><td>Dreamtonics</td><td><span style="white-space:nowrap">Techno-Speech</span></td><td>時域科技（Timedomain）</td></tr>
