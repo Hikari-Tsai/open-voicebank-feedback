@@ -432,6 +432,9 @@
   .upload-lead { margin: 0 0 4px; font-size: 15px; color: #4a4960; }
   .upload-panel .tool-btn { margin-top: 8px; }
   .agree .tool-btn { margin-top: 12px; }
+  .art-spec { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; color: #4a4960; }
+  .art-spec li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+  .art-spec strong { min-width: 5em; color: var(--ink); font-size: 13px; }
   .art-guide { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; margin: -2px 0 4px; padding: 14px 16px; border-radius: 14px; background: var(--tint); border: 1px solid #ebe8fb; }
   .art-thumb { display: flex; align-items: center; gap: 12px; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); cursor: zoom-in; font: inherit; text-align: left; color: inherit; transition: border-color .15s, box-shadow .15s; }
   .art-thumb:hover, .art-thumb:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); outline: none; }
