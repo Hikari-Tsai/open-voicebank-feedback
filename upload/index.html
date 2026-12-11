@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>素材上傳｜開源聲庫計畫</title>
+<meta name="description" content="開源聲庫計畫素材上傳表單，僅限聲音提供者本人或其代理人填寫。">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="hero compact">
+  <div class="hero-inner">
+    <span class="eyebrow">Open Voicebank Project · 2026</span>
+    <h1>素材上傳</h1>
+    <p class="lead">上傳前請確認素材符合規格，並已用小工具量測過總長度</p>
+    <a class="back" href="../">回到計畫說明</a>
+  </div>
+</header>
+
+<main>
+  <section id="upload" aria-labelledby="form-h">
+    <h2 id="form-h" class="visually-hidden">素材上傳表單</h2>
+    <p class="sub">標 <span class="req">*</span> 為必填，所有同意項目都需勾選才能送出</p>
+    <div class="notice" role="note" style="margin-bottom:28px">
+      <span class="notice-icon" aria-hidden="true">!</span>
+      <p>本表單<strong>僅限聲音提供者本人或其代理人（經紀人）填寫</strong>。</p>
+    </div>
+
+    <form id="form" novalidate>
+      <input type="hidden" name="form" value="upload">
+      <div class="hp" aria-hidden="true">
+        <label>網站 <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <fieldset>
+        <legend><span class="num">01</span>基本資料</legend>
+        <div class="grid2">
+          <div class="field" data-field="name">
+            <label for="name">稱呼／V 名<span class="req">*</span></label>
+            <input id="name" name="name" type="text" maxlength="60" autocomplete="nickname" required>
+            <span class="err-msg">請填寫稱呼</span>
+          </div>
+          <div class="field" data-field="email">
+            <label for="email">聯絡信箱<span class="req">*</span></label>
+            <input id="email" name="email" type="email" maxlength="120" autocomplete="email" required>
+            <span class="err-msg">請輸入有效的信箱</span>
+          </div>
+          <div class="field" data-field="discord">
+            <label for="discord">Discord ID<span class="req">*</span></label>
+            <input id="discord" name="discord" type="text" maxlength="40" autocomplete="off" required>
+            <span class="hint">請填使用者 ID，不是顯示名稱。<strong>Discord 務必填寫，之後將使用 DC 聯繫</strong></span>
+            <span class="err-msg">請填寫 Discord ID</span>
+          </div>
+          <div class="field" data-field="lang">
+            <span class="label" id="lang-l">聲庫主語言<span class="req">*</span></span>
+            <div class="choices" role="radiogroup" aria-labelledby="lang-l">
+              <label class="choice"><input type="radio" name="lang" value="中文"><span>中文</span></label>
+              <label class="choice"><input type="radio" name="lang" value="日文"><span>日文</span></label>
+            </div>
+            <span class="err-msg">請選擇一種語言</span>
+          </div>
+          <div class="field" data-field="adult">
+            <span class="label" id="adult-l">是否年滿 18 歲<span class="req">*</span></span>
+            <div class="choices" role="radiogroup" aria-labelledby="adult-l">
+              <label class="choice"><input type="radio" name="adult" value="是"><span>是</span></label>
+              <label class="choice"><input type="radio" name="adult" value="否"><span>否</span></label>
+            </div>
+            <span class="hint">本專案不接受 18 歲以下的投稿</span>
+            <span class="err-msg" id="adult-err">請選擇是否年滿 18 歲</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="num">02</span>授權範圍與工作內容</legend>
+        <div class="agree-list">
+          <label class="agree">
+            <input type="checkbox" name="agree_ownership" value="yes">
+            <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+            <span>
+              <strong>聲庫所有權與開源</strong>
+              <p>我了解訓練後的聲庫所有權歸我所有，但必須開源給大家免費使用。我可以自訂使用規約，但聲庫本身不能收費；周邊販售或募資則不受限制。</p>
+            </span>
+          </label>
+          <label class="agree">
+            <input type="checkbox" name="agree_github" value="yes">
+            <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+            <span>
+              <strong>GitHub 作品集鏡像</strong>
+              <p>我同意聲庫鏡像一份永久存放在 Hikari 的 GitHub 作品集，即使我畢業也不會移除。</p>
+            </span>
+          </label>
+          <label class="agree">
+            <input type="checkbox" name="agree_art" value="yes">
+            <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+            <span>
+              <strong>形象立繪授權</strong>
+              <p>我授權聲庫使用的形象立繪，僅用於 Hikari 的作品集與聲庫圖示。</p>
+            </span>
+          </label>
+          <label class="agree">
+            <input type="checkbox" name="agree_vocoder" value="yes">
+            <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+            <span>
+              <strong>Vocoder 訓練授權</strong>
+              <p>我授權 Hikari 未來可能使用我的聲音訓練獨立的 Vocoder，這個 Vocoder 也會開源。</p>
+              <p>Vocoder 是模型輸出的頻譜圖轉換為歌聲的解碼過程，類似傅立葉逆變換。Vocoder 是去識別化的通用模型，所有人共用同一隻解碼器。這裡的 Vocoder 不是音樂製作中的機器人聲效果器。</p>
+              <p class="aside">目前使用的 Vocoder 來自大陸社群共同訓練的模型。因為授權等因素，希望有一天能有自主訓練的開源模型，參與者會列入致謝名單。</p>
+            </span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="num">03</span>模型極限與訓練次數</legend>
+        <div class="agree-list">
+          <label class="agree">
+            <input type="checkbox" name="agree_limits" value="yes">
+            <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+            <span>
+              <strong>模型有其極限</strong>
+              <p>我了解模型不一定在所有情況（音域、唱法、語言、曲風等）都能表現得很完美。</p>
+              <p>我也了解聲庫的演唱能力，很大一部分受制於原始訓練素材的演唱能力。</p>
+            </span>
+          </label>
+          <label class="agree">
+            <input type="checkbox" name="agree_once" value="yes">
+            <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+            <span>
+              <strong>一般情況僅提供一次訓練</strong>
+              <p>我了解一般情況下只會訓練一次，我會在提交前確認素材品質。</p>
+            </span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="num">04</span>素材提交</legend>
+        <div class="agree-list">
+          <label class="agree">
+            <input type="checkbox" name="agree_material" value="yes">
+            <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+            <span>
+              <strong>提交 2 小時以上的歌聲（越多越好）</strong>
+              <p>我同意提交 2 小時以上的高品質乾聲歌聲，越多越好（約 40 首起，同一首歌可 dubbing 或重複演唱，但不可複製貼上相同檔案，可使用歌回側錄或是從 DAW 抽出演唱檔案），主語言僅限中文或日文擇一。</p>
+              <p class="aside">檔案需符合計畫說明裡的<a href="../#spec">素材規格</a>：WAV 單聲道、維持乾聲、不可有 Reverb 等空間效果或伴奏。</p>
+            </span>
+          </label>
+          <label class="agree">
+            <input type="checkbox" name="agree_measured" value="yes">
+            <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+            <span>
+              <strong>已用小工具量測，長度達訓練低標</strong>
+              <p>我在上傳前已使用時長量測小工具確認過，素材總長度已達 2 小時的訓練低標。</p>
+              <a class="tool-btn" href="https://huggingface.co/spaces/aaatmy/voiced-duration" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9.5 2.5h5"/><path d="M12 2.5V5"/></svg>
+                開啟時長量測小工具
+              </a>
+            </span>
+          </label>
+        </div>
+
+        <div class="field" data-field="method" style="margin-top:24px">
+          <span class="label" id="method-l">上傳方式<span class="req">*</span></span>
+          <div class="choices stack" role="radiogroup" aria-labelledby="method-l">
+            <label class="choice"><input type="radio" name="method" value="自己的網路空間"><span><strong>用自己的網路空間</strong>上傳到自己的雲端，再提供下載連結</span></label>
+            <label class="choice"><input type="radio" name="method" value="Hikari 的空間"><span><strong>用 Hikari 的空間</strong>直接上傳到 Hikari 準備的上傳頁面</span></label>
+          </div>
+          <span class="err-msg">請選擇上傳方式</span>
+        </div>
+
+        <div class="upload-panel" id="panel-self" hidden>
+          <div class="field" data-field="dl_link">
+            <label for="dl_link">下載連結<span class="req">*</span></label>
+            <input id="dl_link" name="dl_link" type="url" maxlength="500" placeholder="https://">
+            <span class="hint">Google 雲端硬碟、Dropbox 等都可以，請確認權限已設為「知道連結的任何人」都能下載。</span>
+            <span class="err-msg">請貼上以 https:// 開頭的下載連結</span>
+          </div>
+        </div>
+
+        <div class="upload-panel" id="panel-hikari" hidden>
+          <p class="upload-lead">點下面的按鈕開啟上傳頁面，把素材上傳上去，完成後再回到這裡勾選並送出。</p>
+          <a class="tool-btn" href="https://s.disco.ac/illaeprnpruk" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+            開啟 Hikari 的上傳空間
+          </a>
+          <label class="agree upload-done" data-field="uploaded" style="margin-top:16px">
+            <input type="checkbox" name="uploaded" value="yes">
+            <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+            <span>
+              <strong>我已經上傳完成</strong>
+              <p>所有素材都已上傳到 Hikari 的空間。</p>
+            </span>
+          </label>
+        </div>
+
+        <div class="field" style="margin-top:24px">
+          <label for="message">想追加的規約條款，或想說的話</label>
+          <textarea id="message" name="message" maxlength="2000" placeholder="選填"></textarea>
+          <span class="hint">回傳素材時會再次確認規約：如果想在制式規約之外追加條款，請寫在這裡。可以參考這份<a href="https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/topa/ja-normal/TERMS.md" target="_blank" rel="noopener">使用規約範本</a>。</span>
+        </div>
+      </fieldset>
+
+      <div class="alert" id="alert" role="alert"></div>
+
+      <div class="submit-bar">
+        <div class="progress">
+          <span id="count">已同意 0 / 8</span>
+          <span class="meter" aria-hidden="true"><i id="meter"></i></span>
+        </div>
+        <button type="submit" id="submit">送出</button>
+      </div>
+    </form>
+
+    <div class="done" id="done" tabindex="-1">
+      <div class="icon"><svg width="34" height="34" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3.2 3L13 4.5"/></svg></div>
+      <h2>收到了，謝謝你！</h2>
+      <p>Hikari 確認素材後，會透過 Discord 與你聯繫。</p>
+    </div>
+  </section>
+</main>
+
+<footer>Open Voicebank Project · DiffSinger × OpenUtau</footer>
+
+<script>
+  // 部署 Apps Script Web App 後，把網址貼在這裡
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwqqUXGHRSVDb-oLpxiT6tX250pEXntR1uM3IBdHD3RrzSHbIXoPHEUHF1DSrpxsHk5/exec';
+
+  const form = document.getElementById('form');
+  const alertBox = document.getElementById('alert');
+  const submitBtn = document.getElementById('submit');
+  const agreeBoxes = [...form.querySelectorAll('.agree:not(.upload-done) input')];
+
+  function updateProgress() {
+    const n = agreeBoxes.filter(b => b.checked).length;
+    document.getElementById('count').textContent = `已同意 ${n} / ${agreeBoxes.length}`;
+    document.getElementById('meter').style.width = (n / agreeBoxes.length * 100) + '%';
+  }
+  agreeBoxes.forEach(b => b.addEventListener('change', () => {
+    b.closest('.agree').classList.remove('missing');
+    updateProgress();
+  }));
+  // 未滿 18 歲：選了「否」就立刻顯示紅字，送出時也會擋下
+  const UNDERAGE_MSG = '很抱歉，本專案不接受 18 歲以下的投稿';
+  form.querySelectorAll('[name=adult]').forEach(r => r.addEventListener('change', () => {
+    const field = form.querySelector('[data-field="adult"]');
+    const under = r.checked && r.value === '否';
+    document.getElementById('adult-err').textContent = UNDERAGE_MSG;
+    field.classList.toggle('invalid', under);
+  }));
+
+  // 上傳方式：依選擇顯示對應的欄位
+  const panels = { '自己的網路空間': 'panel-self', 'Hikari 的空間': 'panel-hikari' };
+  form.querySelectorAll('[name=method]').forEach(r => r.addEventListener('change', () => {
+    Object.entries(panels).forEach(([val, id]) => { document.getElementById(id).hidden = r.value !== val; });
+  }));
+  form.elements.uploaded.addEventListener('change', e => e.target.closest('.agree').classList.remove('missing'));
+
+  form.addEventListener('input', e => {
+    const f = e.target.closest('.field');
+    if (f) f.classList.remove('invalid');
+  });
+
+  function validate() {
+    const errors = [];
+    const mark = (key, ok, msg) => {
+      const el = form.querySelector(`[data-field="${key}"]`);
+      el.classList.toggle('invalid', !ok);
+      if (!ok) errors.push({ el, msg });
+    };
+    const v = k => (form.elements[k].value || '').trim();
+    mark('name', !!v('name'), '請填寫稱呼');
+    mark('email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')), '信箱格式不正確');
+    mark('discord', !!v('discord'), '請填寫 Discord ID');
+    mark('lang', !!form.querySelector('[name=lang]:checked'), '請選擇主語言');
+    const adultSel = form.querySelector('[name=adult]:checked');
+    const adultMsg = !adultSel ? '請選擇是否年滿 18 歲' : UNDERAGE_MSG;
+    document.getElementById('adult-err').textContent = adultMsg;
+    mark('adult', !!adultSel && adultSel.value === '是', adultMsg);
+    const method = (form.querySelector('[name=method]:checked') || {}).value;
+    mark('method', !!method, '請選擇上傳方式');
+    if (method === '自己的網路空間') mark('dl_link', /^https?:\/\/\S+$/.test(v('dl_link')), '請貼上以 https:// 開頭的下載連結');
+    if (method === 'Hikari 的空間') {
+      const up = form.elements.uploaded;
+      up.closest('.agree').classList.toggle('missing', !up.checked);
+      if (!up.checked) errors.push({ el: up.closest('.agree'), msg: '請在上傳完成後勾選「我已經上傳完成」' });
+    }
+    agreeBoxes.forEach(b => {
+      const card = b.closest('.agree');
+      card.classList.toggle('missing', !b.checked);
+      if (!b.checked) errors.push({ el: card, msg: '需同意：' + card.querySelector('strong').textContent });
+    });
+    return errors;
+  }
+
+  function showErrors(msgs) {
+    alertBox.innerHTML = '<strong>還有幾個地方需要補上</strong><ul>' +
+      msgs.map(m => `<li>${m.replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}</li>`).join('') + '</ul>';
+    alertBox.classList.add('show');
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    alertBox.classList.remove('show');
+    const errors = validate();
+    if (errors.length) {
+      showErrors(errors.map(x => x.msg));
+      errors[0].el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    if (!ENDPOINT) {
+      showErrors(['表單尚未接上後端（ENDPOINT 未設定）']);
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = '送出中…';
+    try {
+      const body = new URLSearchParams(new FormData(form));
+      const res = await fetch(ENDPOINT, { method: 'POST', body });
+      const data = await res.json();
+      if (!data.ok) throw new Error((data.errors || ['送出失敗']).join('\n'));
+      form.style.display = 'none';
+      const done = document.getElementById('done');
+      done.classList.add('show');
+      done.focus();
+      done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (err) {
+      showErrors(String(err.message || err).split('\n').concat(['如果一直失敗，請改用 Discord 私訊 Hikari']));
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = '送出';
+    }
+  });
+</script>
+</body>
+</html>

@@ -421,6 +421,16 @@
   .choices.stack { flex-direction: column; }
   .choices.stack .choice span { border-radius: 12px; width: 100%; }
   .invalid .choice span { border-color: #f0b7b0; }
+  .choices.stack .choice span strong { display: block; font-size: 16px; }
+  .choices.stack .choice span { font-size: 14px; line-height: 1.55; }
+  .choices.stack .choice input:not(:checked) + span { color: var(--muted); }
+  .choices.stack .choice input:not(:checked) + span strong { color: var(--ink); }
+
+  .upload-panel { margin-top: 16px; padding: 20px; border-radius: 14px; background: var(--tint); border: 1px solid #ebe8fb; }
+  .upload-panel[hidden] { display: none; }
+  .upload-lead { margin: 0 0 4px; font-size: 15px; color: #4a4960; }
+  .upload-panel .tool-btn { margin-top: 8px; }
+  .agree .tool-btn { margin-top: 12px; }
 
   .agree-list { display: grid; gap: 12px; }
   .agree {
