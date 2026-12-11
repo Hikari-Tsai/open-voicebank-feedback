@@ -173,7 +173,7 @@
             <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
             <span>
               <strong>4. 我有自訂規約的額外條款<span class="opt">選填</span></strong>
-              <p>勾選後，請把條款寫在最下面的欄位。</p>
+              <p>勾選後，下方會出現填寫條款的欄位。</p>
             </span>
           </label>
         </div>
@@ -219,11 +219,16 @@
           </label>
         </div>
 
-        <div class="field" data-field="message" style="margin-top:24px">
-          <label for="message">自訂規約額外條款，或想說的話</label>
-          <textarea id="message" name="message" maxlength="2000" placeholder="選填；有勾選第 4 項的話請寫在這裡"></textarea>
+        <div class="field" data-field="terms" id="terms-field" style="margin-top:24px" hidden>
+          <label for="terms">自訂規約額外條款<span class="req">*</span></label>
+          <textarea id="terms" name="terms" maxlength="2000" placeholder="請寫下想在制式規約之外追加的條款"></textarea>
           <span class="hint">回傳素材時會再次確認規約。可以參考這份<a href="https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/topa/ja-normal/TERMS.md" target="_blank" rel="noopener">使用規約範本</a>。</span>
           <span class="err-msg">有勾選第 4 項，請在這裡寫下額外條款</span>
+        </div>
+
+        <div class="field" style="margin-top:24px">
+          <label for="note">備註</label>
+          <textarea id="note" name="note" maxlength="2000" placeholder="選填，想說的話或問題都可以寫在這裡"></textarea>
         </div>
       </fieldset>
 
@@ -280,6 +285,13 @@
   form.querySelectorAll('[name=method]').forEach(r => r.addEventListener('change', () => {
     Object.entries(panels).forEach(([val, id]) => { document.getElementById(id).hidden = r.value !== val; });
   }));
+  // 第 4 項：勾選後才顯示自訂條款欄位
+  const termsField = document.getElementById('terms-field');
+  form.elements.custom_terms.addEventListener('change', e => {
+    termsField.hidden = !e.target.checked;
+    termsField.classList.remove('invalid');
+    if (e.target.checked) form.elements.terms.focus({ preventScroll: true });
+  });
   form.elements.uploaded.addEventListener('change', e => e.target.closest('.agree').classList.remove('missing'));
 
   form.addEventListener('input', e => {
@@ -312,8 +324,7 @@
       up.closest('.agree').classList.toggle('missing', !up.checked);
       if (!up.checked) errors.push({ el: up.closest('.agree'), msg: '請在上傳完成後勾選「我已經上傳完成」' });
     }
-    if (form.elements.custom_terms.checked) mark('message', !!v('message'), '有勾選自訂規約，請在最下面寫下額外條款');
-    else form.querySelector('[data-field="message"]').classList.remove('invalid');
+    if (form.elements.custom_terms.checked) mark('terms', !!v('terms'), '有勾選自訂規約，請寫下額外條款');
     agreeBoxes.forEach(b => {
       const card = b.closest('.agree');
       card.classList.toggle('missing', !b.checked);
@@ -346,6 +357,7 @@
     submitBtn.textContent = '送出中…';
     try {
       const body = new URLSearchParams(new FormData(form));
+      if (!form.elements.custom_terms.checked) body.delete('terms');
       const res = await fetch(ENDPOINT, { method: 'POST', body });
       const data = await res.json();
       if (!data.ok) throw new Error((data.errors || ['送出失敗']).join('\n'));

@@ -428,6 +428,7 @@
 
   .upload-panel { margin-top: 16px; padding: 20px; border-radius: 14px; background: var(--tint); border: 1px solid #ebe8fb; }
   .upload-panel[hidden] { display: none; }
+  .field[hidden] { display: none; }
   .upload-lead { margin: 0 0 4px; font-size: 15px; color: #4a4960; }
   .upload-panel .tool-btn { margin-top: 8px; }
   .agree .tool-btn { margin-top: 12px; }
