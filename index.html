@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>開源聲庫計畫</title>
 <meta name="description" content="年底閒置 GPU 算力，免費幫十位創作者訓練自己的 DiffSinger 聲庫。">
-<link rel="stylesheet" href="css/style.css?v=99af19ab">
+<link rel="stylesheet" href="css/style.css?v=271e5a83">
 </head>
 <body>
 
@@ -51,6 +51,17 @@
         <li><span class="step-n">2</span><span><strong>輸入</strong>在 OpenUtau 裡逐一打上音符與歌詞</span></li>
         <li><span class="step-n">3</span><span><strong>演唱</strong>調整唱法與表情，由聲庫唱出來</span></li>
       </ol>
+      <div class="demo">
+        <button type="button" class="demo-thumb" id="demo-open" aria-haspopup="dialog" aria-label="播放作曲直播示範">
+          <img src="https://i.ytimg.com/vi/NlSZfMXcgNQ/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy">
+          <span class="demo-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+        </button>
+        <div class="demo-text">
+          <strong>看看聲庫實際作曲的樣子</strong>
+          <p>Hikari 的作曲直播片段，看看用聲庫寫歌實際上是什麼樣子。</p>
+          <p class="demo-meta">示範聲庫：夏語遙 @ Synthesizer V<br>點縮圖播放，從 1:21:22 開始</p>
+        </div>
+      </div>
       <div class="promise">
         <strong>Hikari 的保證</strong>
         <p>您的資料不會經過任何 LLM（大語言模型），避免資料被其他第三方取得。您的聲音只會使用在這個專案的授權範圍內，請不用擔心。</p>
@@ -227,6 +238,12 @@
   </section>
 </main>
 
+<dialog class="lightbox video-box" id="video-box" aria-label="作曲直播示範">
+  <button type="button" class="lightbox-close" aria-label="關閉"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+  <div class="video-frame"></div>
+  <p class="lightbox-caption">【作曲台】填詞新手 HIKARI 今天會不會又翻車｜示範聲庫：夏語遙 @ Synthesizer V　<a href="https://www.youtube.com/live/NlSZfMXcgNQ?t=4882" target="_blank" rel="noopener">在 YouTube 開啟</a></p>
+</dialog>
+
 <footer>Open Voicebank Project · DiffSinger × OpenUtau</footer>
 
 <script>
@@ -238,6 +255,23 @@
     s.style.animationDelay = (-Math.random() * 1.6) + 's';
     wave.appendChild(s);
   }
+
+  // 作曲直播示範：開啟彈窗時才載入影片，關閉時移除以停止播放
+  const videoBox = document.getElementById('video-box');
+  const videoFrame = videoBox.querySelector('.video-frame');
+  document.getElementById('demo-open').addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/NlSZfMXcgNQ?start=4882&autoplay=1&rel=0';
+    f.title = '作曲直播示範：夏語遙 @ Synthesizer V';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube 嵌入需要知道來源網站，否則會出現錯誤 153
+    videoFrame.replaceChildren(f);
+    videoBox.showModal();
+  });
+  videoBox.querySelector('.lightbox-close').addEventListener('click', () => videoBox.close());
+  videoBox.addEventListener('click', e => { if (e.target === videoBox) videoBox.close(); });
+  videoBox.addEventListener('close', () => videoFrame.replaceChildren());
 </script>
 </body>
 </html>
