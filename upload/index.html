@@ -139,24 +139,41 @@
         <legend><span class="num">04</span>素材提交</legend>
         <div class="agree-list">
           <label class="agree">
-            <input type="checkbox" name="agree_material" value="yes">
-            <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
-            <span>
-              <strong>提交 2 小時以上的歌聲（越多越好）</strong>
-              <p>我同意提交 2 小時以上的高品質乾聲歌聲，越多越好（約 40 首起，同一首歌可 dubbing 或重複演唱，但不可複製貼上相同檔案，可使用歌回側錄或是從 DAW 抽出演唱檔案），主語言僅限中文或日文擇一。</p>
-              <p class="aside">檔案需符合計畫說明裡的<a href="../#spec">素材規格</a>：WAV 單聲道、維持乾聲、不可有 Reverb 等空間效果或伴奏。</p>
-            </span>
-          </label>
-          <label class="agree">
             <input type="checkbox" name="agree_measured" value="yes">
             <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
             <span>
-              <strong>已用小工具量測，長度達訓練低標</strong>
-              <p>我在上傳前已使用時長量測小工具確認過，素材總長度已達 2 小時的訓練低標。</p>
+              <strong>1. 素材已用小工具量測，達 2 小時</strong>
+              <p>我已使用時長量測小工具確認，歌聲素材總長度已達 2 小時的訓練低標（越多越好）。</p>
+              <p class="aside">約 40 首起。同一首歌可以 dubbing 或重複演唱，但不可複製貼上相同的檔案。</p>
               <a class="tool-btn" href="https://huggingface.co/spaces/aaatmy/voiced-duration" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9.5 2.5h5"/><path d="M12 2.5V5"/></svg>
                 開啟時長量測小工具
               </a>
+            </span>
+          </label>
+          <label class="agree">
+            <input type="checkbox" name="agree_files" value="yes">
+            <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+            <span>
+              <strong>2. 歌聲檔案已壓縮並準備好</strong>
+              <p>我已經把歌聲檔案壓縮並準備好，可以上傳。</p>
+              <p class="aside">檔案需符合計畫說明裡的<a href="../#spec">素材規格</a>：WAV 單聲道、維持乾聲、不可有 Reverb 等空間效果或伴奏。</p>
+            </span>
+          </label>
+          <label class="agree">
+            <input type="checkbox" name="agree_artwork" value="yes">
+            <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+            <span>
+              <strong>3. 聲庫使用的立繪已準備好</strong>
+              <p>我已經準備好這個聲庫要使用的形象立繪（全身以及方形）。</p>
+            </span>
+          </label>
+          <label class="agree optional">
+            <input type="checkbox" name="custom_terms" value="yes">
+            <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+            <span>
+              <strong>4. 我有自訂規約的額外條款<span class="opt">選填</span></strong>
+              <p>勾選後，請把條款寫在最下面的欄位。</p>
             </span>
           </label>
         </div>
@@ -167,6 +184,7 @@
             <label class="choice"><input type="radio" name="method" value="自己的網路空間"><span><strong>用自己的網路空間</strong>上傳到自己的雲端，再提供下載連結</span></label>
             <label class="choice"><input type="radio" name="method" value="Hikari 的空間"><span><strong>用 Hikari 的空間</strong>直接上傳到 Hikari 準備的上傳頁面</span></label>
           </div>
+          <span class="hint">請在這邊上傳<strong>音檔（請壓縮在一起）</strong>以及<strong>立繪（全身以及方形）</strong>。</span>
           <span class="err-msg">請選擇上傳方式</span>
         </div>
 
@@ -180,11 +198,17 @@
         </div>
 
         <div class="upload-panel" id="panel-hikari" hidden>
-          <p class="upload-lead">點下面的按鈕開啟上傳頁面，把素材上傳上去，完成後再回到這裡勾選並送出。</p>
+          <p class="upload-lead">點下面的按鈕開啟上傳頁面，把素材上傳上去，完成後回到這裡填寫 Playlist Name 並勾選送出。</p>
           <a class="tool-btn" href="https://s.disco.ac/illaeprnpruk" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
             開啟 Hikari 的上傳空間
           </a>
+          <div class="field" data-field="playlist" style="margin-top:16px">
+            <label for="playlist">Playlist Name<span class="req">*</span></label>
+            <input id="playlist" name="playlist" type="text" maxlength="120" autocomplete="off">
+            <span class="hint">請回填你在上傳空間使用的 Playlist Name，方便 Hikari 找到你的檔案。</span>
+            <span class="err-msg">請填寫 Playlist Name</span>
+          </div>
           <label class="agree upload-done" data-field="uploaded" style="margin-top:16px">
             <input type="checkbox" name="uploaded" value="yes">
             <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
@@ -195,10 +219,11 @@
           </label>
         </div>
 
-        <div class="field" style="margin-top:24px">
-          <label for="message">想追加的規約條款，或想說的話</label>
-          <textarea id="message" name="message" maxlength="2000" placeholder="選填"></textarea>
-          <span class="hint">回傳素材時會再次確認規約：如果想在制式規約之外追加條款，請寫在這裡。可以參考這份<a href="https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/topa/ja-normal/TERMS.md" target="_blank" rel="noopener">使用規約範本</a>。</span>
+        <div class="field" data-field="message" style="margin-top:24px">
+          <label for="message">自訂規約額外條款，或想說的話</label>
+          <textarea id="message" name="message" maxlength="2000" placeholder="選填；有勾選第 4 項的話請寫在這裡"></textarea>
+          <span class="hint">回傳素材時會再次確認規約。可以參考這份<a href="https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/topa/ja-normal/TERMS.md" target="_blank" rel="noopener">使用規約範本</a>。</span>
+          <span class="err-msg">有勾選第 4 項，請在這裡寫下額外條款</span>
         </div>
       </fieldset>
 
@@ -206,7 +231,7 @@
 
       <div class="submit-bar">
         <div class="progress">
-          <span id="count">已同意 0 / 8</span>
+          <span id="count">已同意 0 / 9</span>
           <span class="meter" aria-hidden="true"><i id="meter"></i></span>
         </div>
         <button type="submit" id="submit">送出</button>
@@ -230,7 +255,7 @@
   const form = document.getElementById('form');
   const alertBox = document.getElementById('alert');
   const submitBtn = document.getElementById('submit');
-  const agreeBoxes = [...form.querySelectorAll('.agree:not(.upload-done) input')];
+  const agreeBoxes = [...form.querySelectorAll('.agree:not(.upload-done):not(.optional) input')];
 
   function updateProgress() {
     const n = agreeBoxes.filter(b => b.checked).length;
@@ -282,10 +307,13 @@
     mark('method', !!method, '請選擇上傳方式');
     if (method === '自己的網路空間') mark('dl_link', /^https?:\/\/\S+$/.test(v('dl_link')), '請貼上以 https:// 開頭的下載連結');
     if (method === 'Hikari 的空間') {
+      mark('playlist', !!v('playlist'), '請填寫 Playlist Name');
       const up = form.elements.uploaded;
       up.closest('.agree').classList.toggle('missing', !up.checked);
       if (!up.checked) errors.push({ el: up.closest('.agree'), msg: '請在上傳完成後勾選「我已經上傳完成」' });
     }
+    if (form.elements.custom_terms.checked) mark('message', !!v('message'), '有勾選自訂規約，請在最下面寫下額外條款');
+    else form.querySelector('[data-field="message"]').classList.remove('invalid');
     agreeBoxes.forEach(b => {
       const card = b.closest('.agree');
       card.classList.toggle('missing', !b.checked);
