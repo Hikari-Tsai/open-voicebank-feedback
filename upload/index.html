@@ -169,14 +169,15 @@
             </span>
           </label>
           <div class="art-guide" aria-label="立繪在 OpenUtau 中的位置">
-            <figure>
+            <button type="button" class="art-thumb" data-full="../img/guide/artwork-square.jpg" data-caption="方形立繪：顯示在軌道左側的歌手圖示">
               <img src="../img/guide/artwork-square.jpg" width="1200" height="611" loading="lazy" alt="OpenUtau 軌道列表，左側歌手圖示顯示方形立繪">
-              <figcaption><strong>方形立繪</strong>顯示在軌道左側的歌手圖示</figcaption>
-            </figure>
-            <figure>
+              <span><strong>方形立繪</strong>軌道左側的歌手圖示</span>
+            </button>
+            <button type="button" class="art-thumb" data-full="../img/guide/artwork-full.jpg" data-caption="全身立繪：顯示在編輯音符畫面的背景">
               <img src="../img/guide/artwork-full.jpg" width="1200" height="647" loading="lazy" alt="OpenUtau 編輯畫面，全身立繪顯示在音符背後">
-              <figcaption><strong>全身立繪</strong>顯示在編輯音符畫面的背景</figcaption>
-            </figure>
+              <span><strong>全身立繪</strong>編輯音符畫面的背景</span>
+            </button>
+            <p class="art-hint">點圖片可以放大</p>
           </div>
           <label class="agree optional">
             <input type="checkbox" name="custom_terms" value="yes">
@@ -189,12 +190,12 @@
         </div>
 
         <div class="field" data-field="method" style="margin-top:24px">
-          <span class="label" id="method-l">上傳方式<span class="req">*</span></span>
+          <span class="label" id="method-l">上傳方式（擇一）<span class="req">*</span></span>
+          <p class="method-note">說明：在此步驟上傳<strong>音檔</strong>（請壓縮在一起）以及<strong>立繪</strong>（全身以及方形）。</p>
           <div class="choices stack" role="radiogroup" aria-labelledby="method-l">
             <label class="choice"><input type="radio" name="method" value="自己的網路空間"><span><strong>用自己的網路空間</strong>上傳到自己的雲端，再提供下載連結</span></label>
             <label class="choice"><input type="radio" name="method" value="Hikari 的空間"><span><strong>用 Hikari 的空間</strong>直接上傳到 Hikari 準備的上傳頁面</span></label>
           </div>
-          <span class="hint">請在這邊上傳<strong>音檔（請壓縮在一起）</strong>以及<strong>立繪（全身以及方形）</strong>。</span>
           <span class="err-msg">請選擇上傳方式</span>
         </div>
 
@@ -261,6 +262,14 @@
   </section>
 </main>
 
+<dialog class="lightbox" id="lightbox" aria-label="放大的示意圖">
+  <button type="button" class="lightbox-close" aria-label="關閉">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <img alt="">
+  <p class="lightbox-caption"></p>
+</dialog>
+
 <footer>Open Voicebank Project · DiffSinger × OpenUtau</footer>
 
 <script>
@@ -303,6 +312,19 @@
     if (e.target.checked) form.elements.terms.focus({ preventScroll: true });
   });
   form.elements.uploaded.addEventListener('change', e => e.target.closest('.agree').classList.remove('missing'));
+
+  // 立繪示意圖：點縮圖彈窗放大，點背景、關閉鈕或按 Esc 關閉
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = lightbox.querySelector('img');
+  document.querySelectorAll('.art-thumb').forEach(btn => btn.addEventListener('click', () => {
+    lbImg.src = btn.dataset.full;
+    lbImg.alt = btn.querySelector('img').alt;
+    lightbox.querySelector('.lightbox-caption').textContent = btn.dataset.caption;
+    lightbox.showModal();
+  }));
+  lightbox.addEventListener('click', e => {
+    if (e.target === lightbox || e.target.closest('.lightbox-close')) lightbox.close();
+  });
 
   form.addEventListener('input', e => {
     const f = e.target.closest('.field');
