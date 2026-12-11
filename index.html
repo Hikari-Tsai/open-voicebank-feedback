@@ -170,6 +170,35 @@
     font-size: 15px;
   }
 
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* ---------- OpenUtau ---------- */
+  .ou {
+    padding: 28px;
+    border-radius: var(--radius);
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+  .ou > p { margin: 0 0 12px; }
+  .cmp-wrap { overflow-x: auto; margin: 20px 0 0; }
+  .cmp { width: 100%; min-width: 600px; border-collapse: separate; border-spacing: 0; font-size: 14.5px; line-height: 1.6; }
+  .cmp th, .cmp td { padding: 11px 12px; text-align: left; vertical-align: top; border-top: 1px dashed var(--line); }
+  .cmp thead th { border-top: 0; font-size: 15px; padding-top: 4px; }
+  .cmp tbody th { width: 92px; color: var(--muted); font-weight: 700; font-size: 14px; white-space: nowrap; }
+  .cmp .ou-col { background: var(--accent-soft); }
+  .cmp tbody th, .cmp thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--paper); }
+  .swipe-hint { display: none; margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+  .cmp thead .ou-col { color: var(--accent-ink); border-radius: 12px 12px 0 0; padding-top: 10px; }
+  .cmp tbody tr:last-child .ou-col { border-radius: 0 0 12px 12px; }
+  .cmp td strong { display: block; }
+  .cmp td small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .glossary { margin: 14px 0 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--muted); }
+  .glossary li { margin: 4px 0; }
+  .glossary b { color: var(--ink); font-weight: 700; }
+  .why { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .why h3 { margin: 0 0 8px; font-size: 18px; }
+  .why p { margin: 0 0 10px; }
+  .why .con { margin: 12px 0 0; padding: 12px 16px; border-radius: 12px; background: #fff4ef; border-left: 4px solid var(--warm); font-size: 15px; }
+
   .notice {
     display: flex;
     align-items: flex-start;
@@ -452,6 +481,10 @@
     fieldset { padding: 22px 18px; }
     .submit-bar { border-radius: 20px; padding: 12px 12px 12px 18px; }
     .meter { width: 70px; }
+    .ou { padding: 22px 18px; }
+    .swipe-hint { display: block; }
+    .cmp tbody th { width: 76px; padding-left: 0; }
+    .cmp thead th:first-child { padding-left: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
@@ -489,6 +522,45 @@
         <span class="hp-arrow" aria-hidden="true">↗</span>
       </a>
       <div class="note">如果報名超過十人，將會採甄選方式。每位 V 都是獨一無二的存在，我不喜歡把大家二分成兩組，但算力資源有限，還請見諒。</div>
+    </div>
+  </section>
+
+  <section id="openutau" aria-labelledby="ou-h">
+    <h2 id="ou-h">OpenUtau 是什麼？</h2>
+    <p class="sub">這次訓練的聲庫要在哪裡使用</p>
+    <div class="ou">
+      <p>OpenUtau 是一套<strong>免費、開源</strong>的歌聲合成編輯器，Windows、macOS、Linux 都能用。在編輯器裡輸入音符和歌詞，聲庫就會照著唱出來。它延續了 UTAU 的社群和聲庫，也支援 DiffSinger 這類 AI 聲庫。這次訓練出來的聲庫，就是放進 OpenUtau 使用。</p>
+
+      <p class="swipe-hint" aria-hidden="true">表格可以左右滑動 →</p>
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <thead>
+            <tr><th scope="col"><span class="visually-hidden">項目</span></th><th scope="col" class="ou-col">OpenUtau</th><th scope="col">VOCALOID</th><th scope="col">Synthesizer V</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">開發者</th><td class="ou-col">社群開源專案</td><td>Yamaha</td><td>Dreamtonics</td></tr>
+            <tr><th scope="row">編輯器</th><td class="ou-col">免費、開源</td><td>付費</td><td>有免費版，完整功能要付費</td></tr>
+            <tr><th scope="row">聲庫來源</th><td class="ou-col">大量免費聲庫，也有付費聲庫</td><td>多為廠商販售</td><td>多為廠商販售</td></tr>
+            <tr><th scope="row">誰能做聲庫</th><td class="ou-col">任何人都可以</td><td>要和廠商合作</td><td>要和廠商合作</td></tr>
+            <tr><th scope="row">AI 聲庫</th><td class="ou-col">DiffSinger 等開源模型</td><td>VOCALOID:AI（VOCALOID6 起）</td><td>以 AI 聲庫為主力</td></tr>
+            <tr><th scope="row">技術</th>
+              <td class="ou-col"><strong>依聲庫而定</strong><small>傳統 UTAU 聲庫：取樣拼接 + DSP</small><small>DiffSinger：神經網路（聲學模型 + 神經網路 Vocoder）</small></td>
+              <td><strong>混合</strong><small>傳統聲庫：取樣拼接 + DSP</small><small>VOCALOID:AI：神經網路</small></td>
+              <td><strong>混合</strong><small>神經網路結合 DSP 演算法，實現高速推論</small></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="glossary">
+        <li><b>取樣拼接 + DSP</b>：把預先錄好的音節片段接起來，再用訊號處理調整音高和長度。好處是穩定，缺點是聽起來比較機械。</li>
+        <li><b>神經網路</b>：模型直接從大量歌聲中學會怎麼唱，轉音和氣息比較自然。這次的 DiffSinger 聲庫就是這一類。</li>
+      </ul>
+
+      <div class="why">
+        <h3>為什麼用 OpenUtau？</h3>
+        <p>商業軟體的聲庫要和廠商合作才做得出來，個人很難擁有一個屬於自己的聲庫。OpenUtau 和 DiffSinger 都是開源的，任何人都能訓練、發布自己的聲庫，這也是這個計畫能免費進行的原因。</p>
+        <p class="con"><strong>缺點：</strong>由於採用開放式演唱（不需耗費數十小時錄製特定字節），所以聲庫的表現，很大一部分取決於提供的素材。</p>
+      </div>
     </div>
   </section>
 
