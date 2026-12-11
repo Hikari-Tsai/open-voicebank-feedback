@@ -429,7 +429,10 @@
   /* 上傳方式：手風琴，選了往下展開，換選時往上收起 */
   .acc-item { border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; transition: border-color .2s; }
   .acc-item.open { border-color: var(--accent); }
-  .accordion .acc-item .choice span { border: 0; border-radius: 0; }
+  .accordion .acc-item .choice span { border: 0; border-radius: 0; padding-right: 52px; }
+  .accordion .chev { position: absolute; right: 18px; top: 50%; margin-top: -10px; color: var(--muted); pointer-events: none; transition: transform .3s ease, color .15s; }
+  .accordion .choice input:checked ~ .chev { color: #fff; }
+  .acc-item.open .chev { transform: rotate(180deg); }
   .invalid .acc-item { border-color: #f0b7b0; }
   .acc-body { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .35s ease, visibility 0s linear .35s; }
   .acc-item.open .acc-body { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .35s ease, visibility 0s; }
@@ -590,7 +593,7 @@
     .cmp thead th:first-child { padding-left: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .acc-body, .acc-inner, .acc-item { transition: none; }
+    .acc-body, .acc-inner, .acc-item, .accordion .chev { transition: none; }
     * { animation: none !important; transition: none !important; }
     html { scroll-behavior: auto; }
   }

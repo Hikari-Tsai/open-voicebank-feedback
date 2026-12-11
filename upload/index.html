@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>素材上傳｜開源聲庫計畫</title>
 <meta name="description" content="開源聲庫計畫素材上傳表單，僅限聲音提供者本人或其代理人填寫。">
-<link rel="stylesheet" href="../css/style.css?v=761160f0">
+<link rel="stylesheet" href="../css/style.css?v=99af19ab">
 </head>
 <body>
 
@@ -209,7 +209,7 @@
           <p class="method-note">說明：在此步驟上傳<strong>音檔</strong>（請壓縮在一起）以及<strong>立繪</strong>（全身以及方形）。</p>
           <div class="choices stack accordion" role="radiogroup" aria-labelledby="method-l">
             <div class="acc-item">
-              <label class="choice"><input type="radio" name="method" value="自己的網路空間" aria-controls="panel-self"><span><strong>用自己的網路空間</strong>上傳到自己的雲端，再提供下載連結</span></label>
+              <label class="choice"><input type="radio" name="method" value="自己的網路空間" aria-controls="panel-self"><span><strong>用自己的網路空間</strong>上傳到自己的雲端，再提供下載連結</span><svg class="chev" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></label>
               <div class="acc-body" id="panel-self"><div class="acc-clip"><div class="acc-inner">
                 <div class="field" data-field="dl_link">
                   <label for="dl_link">下載連結<span class="req">*</span></label>
@@ -220,7 +220,7 @@
               </div></div></div>
             </div>
             <div class="acc-item">
-              <label class="choice"><input type="radio" name="method" value="Hikari 的空間" aria-controls="panel-hikari"><span><strong>用 Hikari 的空間</strong>直接上傳到 Hikari 準備的上傳頁面</span></label>
+              <label class="choice"><input type="radio" name="method" value="Hikari 的空間" aria-controls="panel-hikari"><span><strong>用 Hikari 的空間</strong>直接上傳到 Hikari 準備的上傳頁面</span><svg class="chev" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></label>
               <div class="acc-body" id="panel-hikari"><div class="acc-clip"><div class="acc-inner">
                 <p class="upload-lead">點下面的按鈕開啟上傳頁面，把素材上傳上去，完成後回到這裡填寫 Playlist Name 並勾選送出。</p>
                 <a class="tool-btn" href="https://s.disco.ac/illaeprnpruk" target="_blank" rel="noopener">
@@ -317,14 +317,32 @@
   }));
 
   // 上傳方式：依選擇顯示對應的欄位
-  // 選了就往下展開對應欄位，其他選項往上收起（動畫在 CSS）
+  // 選了就往下展開對應欄位，其他選項往上收起；再點一次已選的選項可以收合（動畫在 CSS）
   const methodField = form.querySelector('[data-field="method"]');
-  form.querySelectorAll('[name=method]').forEach(r => r.addEventListener('change', () => {
-    methodField.classList.remove('invalid');
-    form.querySelectorAll('.acc-item').forEach(item => {
-      item.classList.toggle('open', item.querySelector('[name=method]').checked);
+  let currentMethod = null;
+  form.querySelectorAll('[name=method]').forEach(r => {
+    const toggle = () => r.closest('.acc-item').classList.toggle('open');
+    // click 會比 change 先觸發：點的是已選的那一項，就切換展開／收合
+    r.addEventListener('click', () => {
+      if (r.dataset.kb) return;
+      if (r.value === currentMethod) toggle();
     });
-  }));
+    // 鍵盤：在已選的那一項按空白鍵也能展開／收合（瀏覽器對已選的 radio 不會再送 click）
+    r.addEventListener('keydown', e => {
+      if (e.key !== ' ' || r.value !== currentMethod) return;
+      e.preventDefault();
+      toggle();
+      r.dataset.kb = '1';
+      setTimeout(() => { delete r.dataset.kb; }, 300);
+    });
+    r.addEventListener('change', () => {
+      currentMethod = r.value;
+      methodField.classList.remove('invalid');
+      form.querySelectorAll('.acc-item').forEach(item => {
+        item.classList.toggle('open', item.querySelector('[name=method]').checked);
+      });
+    });
+  });
   // 第 4 項：勾選後才顯示自訂條款欄位
   const termsField = document.getElementById('terms-field');
   const hasTerms = () => (form.querySelector('[name=custom_terms]:checked') || {}).value === 'yes';
@@ -378,6 +396,9 @@
       up.closest('.agree').classList.toggle('missing', !up.checked);
       if (!up.checked) errors.push({ el: up.closest('.agree'), msg: '請在上傳完成後勾選「我已經上傳完成」' });
     }
+    // 已選的上傳方式被收合時，裡面有錯就自動展開
+    const methodItem = (form.querySelector('[name=method]:checked') || { closest: () => null }).closest('.acc-item');
+    if (methodItem && methodItem.querySelector('.invalid, .missing')) methodItem.classList.add('open');
     mark('custom_terms', !!form.querySelector('[name=custom_terms]:checked'), '請選擇是否有自訂個別條款');
     if (hasTerms()) mark('terms', !!v('terms'), '選了有自訂個別條款，請寫下條款內容');
     agreeBoxes.forEach(b => {
