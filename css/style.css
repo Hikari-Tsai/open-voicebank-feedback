@@ -168,6 +168,23 @@
   }
 
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* ---------- AI ---------- */
+  .ai {
+    padding: 28px;
+    border-radius: var(--radius);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+  .ai > p { margin: 0 0 12px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0 0; padding: 0; list-style: none; }
+  .steps li { display: flex; gap: 12px; align-items: flex-start; padding: 16px; border-radius: 14px; background: var(--tint); border: 1px solid #ebe8fb; font-size: 15px; color: #4a4960; }
+  .steps strong { display: block; color: var(--ink); font-size: 16px; margin-bottom: 2px; }
+  .step-n { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 8px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; margin-top: 1px; }
+  .promise { margin-top: 20px; padding: 16px 18px; border-radius: 12px; background: var(--accent-soft); border: 1px solid #dcd7fa; }
+  .promise strong { display: block; color: var(--accent-ink); margin-bottom: 4px; }
+  .promise p { margin: 0; color: #2c2570; font-size: 15px; }
+
   /* ---------- OpenUtau ---------- */
   .ou {
     padding: 28px;
@@ -519,6 +536,8 @@
     .submit-bar { border-radius: 20px; padding: 12px 12px 12px 18px; }
     .meter { width: 70px; }
     .ou { padding: 22px 18px; }
+    .ai { padding: 22px 18px; }
+    .steps { grid-template-columns: 1fr; }
     .cmp tbody th { width: 76px; padding-left: 0; }
     .cmp thead th:first-child { padding-left: 0; }
   }
