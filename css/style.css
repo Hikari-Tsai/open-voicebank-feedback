@@ -432,7 +432,12 @@
   .upload-lead { margin: 0 0 4px; font-size: 15px; color: #4a4960; }
   .upload-panel .tool-btn { margin-top: 8px; }
   .agree .tool-btn { margin-top: 12px; }
-  .agree .opt { margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--tint); color: var(--muted); font-size: 12px; font-weight: 500; vertical-align: 2px; }
+  .art-guide { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: -2px 0 4px; padding: 16px; border-radius: 14px; background: var(--tint); border: 1px solid #ebe8fb; }
+  .art-guide figure { margin: 0; }
+  .art-guide img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+  .art-guide figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .art-guide figcaption strong { display: block; color: var(--ink); font-size: 14px; }
+  .agree .opt { margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--tint); color: var(--muted); font-size: 12px; font-weight: 500; vertical-align: 2px; white-space: nowrap; display: inline-block; }
 
   .agree-list { display: grid; gap: 12px; }
   .agree {
@@ -557,3 +562,5 @@
     * { animation: none !important; transition: none !important; }
     html { scroll-behavior: auto; }
   }
+
+@media (max-width: 640px) { .art-guide { grid-template-columns: 1fr; } }
